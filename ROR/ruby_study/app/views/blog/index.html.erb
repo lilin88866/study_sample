@@ -1,0 +1,6 @@
+<p><%= link_to "login", :action => "login" %></p>
+<%= @files = Dir.glob('*')%>
+<%= @files.each {|x| print "lilin"+x}-%>
+<% for file in @files%>
+file name is :<%=file%>
+<% end -%>

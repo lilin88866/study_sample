@@ -1,0 +1,11 @@
+<table border="2">
+	<%= render(:partial => "layouts/cart_item", :collection => @cart.items)%>
+    <tr>
+  		<td>tatal: </td><td><%=h @cart.total %></td>
+  	</tr>
+ </table>
+
+
+<!-- START_HIGHLIGHT -->
+<%= button_to 'Empty cart', :action => 'empty_cart' %>
+<!-- END_HIGHLIGHT -->

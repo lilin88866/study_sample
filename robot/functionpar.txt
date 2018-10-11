@@ -1,0 +1,16 @@
+*** Settings ***
+Library           BuiltIn
+
+*** Variables ***
+@{a}              1    2    3    4
+
+*** Test Cases ***
+lilin
+    : FOR    ${a}    IN    @{a}
+    \    ${j}    set variable    "run keywords    func Name    ${a}"
+
+*** Keywords ***
+func Name
+    [Arguments]    ${i}
+    ${i}    set variable    ${i}
+    [Return]    ${i}

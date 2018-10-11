@@ -1,0 +1,5 @@
+*** Settings ***
+Documentation     NO
+
+*** Variables ***
+${lilin_test}     3

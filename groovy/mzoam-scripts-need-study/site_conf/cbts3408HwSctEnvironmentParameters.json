@@ -1,0 +1,83 @@
+{
+    "openstackParameters": {
+        "sshConnection": {
+            "account": {
+                "username": "hranuser8",
+                "password": "systeM!23"
+            },
+            "address": "10.17.81.130"
+        },
+        "project": {
+            "account": {
+                "username": "hranuser8",
+                "password": "systeM!23",
+                "projectId": "hran8"
+            },
+            "address": "10.17.81.130"
+        },
+        "nova": {
+            "authUrl": "http://192.168.33.2:5000/v3",
+            "projectDomainName": "Default",
+            "userDomainName": "Default",
+            "endPointType": "internalURL",
+            "oamInterfaceName": "extnet-vlan-0"
+        }
+    },
+    "vmsConnectionParameters": {
+        "account": {
+            "username": "root",
+            "password": "root_pass"
+        },
+        "managementIp": "10.17.87.18",
+        "vms": {
+            "ces-0": {
+                "address": "mzbts-3408-ces-0.local",
+                "patch": true
+            },
+            "ues-0": {
+                "address": "mzbts-3408-ues-0.local",
+                "patch": true
+            },
+            "ccp-0": {
+                "address": "mzbts-3408-ccp-0.local",
+                "patch": true
+            },
+            "oam-0": {
+                "address": "mzbts-3408-oam-0.local",
+                "patch": true
+            }
+        }
+    },
+    "robotTestParameters": {
+        "cbtsName": "MZBTS-3408",
+        "cellOnAirTimeout": "10min"
+    },
+    "ueTestParameters": {
+        "testType": "UltraCaller",
+        "ultracallerIp": "10.17.36.180",
+        "imei": "353765071966106",
+        "token": "gliT1phxUJIV687MfhjmCNXqLD8C0w4g"
+    },
+    "fsmVersion": "fsm3",
+    "heatTemplateEnvParameters": {
+        "vnfName": "MZBTS",
+        "clusterId": "3408",
+        "oamFlavorId": "BTS-OAM",
+        "ccpFlavorId": "BTS-CCP",
+        "uesFlavorId": "BTS-UES",
+        "cesFlavorId": "BTS-CES",
+        "uvmFlavorId": "BTS-UVM",
+        "timeZone": "Europe/Helsinki",
+        "oamNetworkId": "extnet-vlan-0",
+        "oamNetworkIpAddresses": "10.17.87.18",
+        "traceNetworkIpAddress": "10.17.87.28",
+        "ntpServersIpAddress": "10.16.240.66,10.17.80.35,10.16.251.19",
+        "dnsForwardersIpAddress": "10.16.240.66",
+        "cplane0ExternalNetworkId": "extnet-vlan-5",
+        "cplane1ExternalNetworkId": "extnet-vlan-6",
+        "uplane0ExternalNetworkId": "extnet-vlan-2",
+        "fronthaulExternalNetworkId": "extnet-vxlan-2",
+        "internalProviderNetworks": "provider0",
+        "cpuType": "v3"
+    }
+}

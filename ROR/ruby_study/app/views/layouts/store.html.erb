@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+	<title>store</title>
+	<%= stylesheet_link_tag "product", :media => "all"%>
+  <%= javascript_include_tag :defaults %>
+</head>
+
+<body id="store">
+  <div id="banner">
+  	<%= image_tag("nsnlogo_new.png")%><br/>
+  	<%= @page_title || "page bookself"%>
+  </div>
+  <div id="columns">
+  	<a herf="http://home">home</a><br/>
+  	<a herf="http://question">question</a><br/>
+  	<a herf="http://News">News</a><br/>
+  	<a herf="http://contact">contact</a><br/>
+  </div>
+
+  <div id="main">
+      <!-- START_HIGHLIGHT -->
+      <!-- START:flash -->
+      <% if flash[:notice] -%>
+        <div id="notice"><%= flash[:notice] %></div>
+      <% end -%>
+      <!-- END:flash -->
+      <!-- END_HIGHLIGHT -->
+  	<%= yield :layout %>
+  <div>
+
+  <div id="cart">
+    <%= render(:partial => "layouts/cart", :object =>@cart )%>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generated="20140121 15:42:03.557" generator="Robot 2.7.7 (Python 2.7.2 on win32)">
+<suite id="s1" name="Lilin">
+<suite source="D:\study\robot\lilin.txt" id="s1-s1" name="Lilin">
+<test id="s1-s1-t1" timeout="" name="LILIN">
+<kw type="kw" name="set lilin" timeout="">
+<doc></doc>
+<arguments>
+</arguments>
+<kw type="kw" name="${REBOOT_REQUIRED} = BuiltIn.Set Variable If" timeout="">
+<doc>Sets variable based on the given condition.</doc>
+<arguments>
+<arg>( ("Setup of the parent suite failed" in """${TEST_MESSAGE}""") or ("Test execution is stopped due to a fatal error" in """${TEST_MESSAGE}""") or("${TEST_STATUS}" == "FAIL" and ("Data flow is failed" not in """${TEST_MESSAGE}"""))) or ("${REBOOT_BETWEEN_CASES_WHENEVER}" == "${True}")</arg>
+<arg>${True}</arg>
+</arguments>
+<msg timestamp="20140121 15:42:03.601" level="INFO">${REBOOT_REQUIRED} = None</msg>
+<status status="PASS" endtime="20140121 15:42:03.601" starttime="20140121 15:42:03.600"></status>
+</kw>
+<kw type="kw" name="BuiltIn.Log Variables" timeout="">
+<doc>Logs all variables in the current scope with given log level.</doc>
+<arguments>
+</arguments>
+<msg timestamp="20140121 15:42:03.602" level="INFO">${/} = \</msg>
+<msg timestamp="20140121 15:42:03.602" level="INFO">${:} = ;</msg>
+<msg timestamp="20140121 15:42:03.602" level="INFO">${\n} = 
+</msg>
+<msg timestamp="20140121 15:42:03.602" level="INFO">${DEBUG_FILE} = NONE</msg>
+<msg timestamp="20140121 15:42:03.602" level="INFO">${EMPTY} = </msg>
+<msg timestamp="20140121 15:42:03.602" level="INFO">${EXECDIR} = D:\study\robot</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${False} = False</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${header} = ${lilin</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${LOG_FILE} = D:\study\robot\log.html</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${None} = None</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${null} = None</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${OUTPUT_DIR} = D:\study\robot</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${OUTPUT_FILE} = D:\study\robot\output.xml</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${PREV_TEST_MESSAGE} = </msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${PREV_TEST_NAME} = </msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${PREV_TEST_STATUS} = </msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${REBOOT_BETWEEN_CASES_WHENEVER} = False</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${REBOOT_REQUIRED} = None</msg>
+<msg timestamp="20140121 15:42:03.603" level="INFO">${REPORT_FILE} = D:\study\robot\report.html</msg>
+<msg timestamp="20140121 15:42:03.604" level="INFO">${SPACE} =  </msg>
+<msg timestamp="20140121 15:42:03.604" level="INFO">${SUITE_DOCUMENTATION} = </msg>
+<msg timestamp="20140121 15:42:03.604" level="INFO">${SUITE_METADATA} = {}</msg>
+<msg timestamp="20140121 15:42:03.604" level="INFO">${SUITE_NAME} = Lilin.Lilin</msg>
+<msg timestamp="20140121 15:42:03.604" level="INFO">${SUITE_SOURCE} = D:\study\robot\lilin.txt</msg>
+<msg timestamp="20140121 15:42:03.604" level="INFO">${TEMPDIR} = c:\users\l11li\appdata\local\temp</msg>
+<msg timestamp="20140121 15:42:03.604" level="INFO">${TEST_DOCUMENTATION} = </msg>
+<msg timestamp="20140121 15:42:03.604" level="INFO">${TEST_MESSAGE} = Data flow is failed</msg>
+<msg timestamp="20140121 15:42:03.605" level="INFO">${TEST_NAME} = LILIN</msg>
+<msg timestamp="20140121 15:42:03.605" level="INFO">${TEST_STATUS} = FAIL</msg>
+<msg timestamp="20140121 15:42:03.605" level="INFO">${True} = True</msg>
+<msg timestamp="20140121 15:42:03.605" level="INFO">@{EMPTY} = [ ]</msg>
+<msg timestamp="20140121 15:42:03.605" level="INFO">@{TEST_TAGS} = [ ]</msg>
+<status status="PASS" endtime="20140121 15:42:03.605" starttime="20140121 15:42:03.601"></status>
+</kw>
+<status status="PASS" endtime="20140121 15:42:03.605" starttime="20140121 15:42:03.599"></status>
+</kw>
+<doc></doc>
+<tags>
+</tags>
+<status status="PASS" endtime="20140121 15:42:03.605" critical="yes" starttime="20140121 15:42:03.599"></status>
+</test>
+<doc></doc>
+<metadata>
+</metadata>
+<status status="PASS" endtime="20140121 15:42:03.606" starttime="20140121 15:42:03.596"></status>
+</suite>
+<doc></doc>
+<metadata>
+</metadata>
+<status status="PASS" endtime="20140121 15:42:03.606" starttime="20140121 15:42:03.557"></status>
+</suite>
+<statistics>
+<total>
+<stat fail="0" pass="1">Critical Tests</stat>
+<stat fail="0" pass="1">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat fail="0" pass="1" id="s1" name="Lilin">Lilin</stat>
+<stat fail="0" pass="1" id="s1-s1" name="Lilin">Lilin.Lilin</stat>
+</suite>
+</statistics>
+<errors>
+<msg timestamp="20140121 15:42:03.527" level="WARN">Arguments 'lilinde}', '--outputdir', '--monitorcolors', 'off', '--monitorwidth', '126', '--listener' and 'C:\Python26\lib\site-packages\robotide\contrib\testrunner\TestRunnerAgent.py:35632' did not exist and were ignored. Validate the used command line syntax.</msg>
+</errors>
+</robot>

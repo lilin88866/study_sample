@@ -1,0 +1,111 @@
+<div class="cases" class="container" id="cases">
+	<h2>Please select run case</h2>
+	<label><INPUT name="chkAll" id="chkAll" title="checkALL" onClick="ChkAllClick('chkSon','chkAll')" type="checkbox" />Select all case</label>
+	<label><input name="chkSon" type="checkbox" value="smart_ci.robot" onclick="ChkSonClick('chkSon','chkAll')"/>smart_ci.robot</label>
+	<label><input name="chkSon1" type="checkbox" value="smart_ci1.robot" onclick="ChkSonClick('chkSon1','chkAll')"/>smart_ci1.robot</label>
+</div>
+
+
+<div class="envs" class="container" id="envs">
+   <h2>select CBTS</H2>
+		<!-- <label><INPUT class="labels" name="chkAll" id="chkAll" title="checkALL" onClick="ChkAllClick('chkSon','chkAll')" type="checkbox" />Select all ENVS</label> -->
+		<label><input name="chkSon" type="checkbox" value="CBTS_2712" onclick="ChkSonClick('chkSon','chk')"/>CBTS_2712</label>
+		<label><input name="chkSon1" type="checkbox" value="CBTS_2693" onclick="ChkSonClick('chkSon1','chk')"/>CBTS_2693</label>
+	<!-- <select id="selecter"> 
+		<option value="CBTS_2712">CBTS_2712</option> 
+		<option value="CBTS_2693">CBTS_2693</option> 
+	</select>  -->
+</div>
+
+
+<!-- <div class="container">
+	<label><input></input>Loop times</label>
+</div> -->
+
+
+<div class="container">
+	<h2>Run Case</h2>
+	<button onclick="submitToTriggerJob()">Submit to run</button>
+</div>
+
+<!-- <script type="text/javascript" src="http://code.jquery.com/jquery-1.6.4.min.js"></script> -->
+<script type="text/javascript">
+
+function ChkAllClick(sonName, cbAllId){
+	var arrSon = document.getElementsByName(sonName);
+	var cbAll = document.getElementById(cbAllId);
+	var tempState=cbAll.checked;
+	for(i=0;i<arrSon.length;i++) {
+	if(arrSon[i].checked!=tempState)
+	       arrSon[i].click();
+	}
+}
+function ChkSonClick(sonName, cbAllId) {
+	var arrSon = document.getElementsByName(sonName);
+	var cbAll = document.getElementById(cbAllId);
+	for(var i=0; i<arrSon.length; i++) {
+	 if(!arrSon[i].checked) {
+	 cbAll.checked = false;
+	 }
+	}
+ // cbAll.checked = true;
+}
+
+function submitToTriggerJob(argument) {
+
+
+    var caseName=[];  
+    var lablesName=[];
+    var caselists=document.getElementById("cases").getElementsByTagName("input");
+    var lables =document.getElementById("envs").getElementsByTagName("input");
+    // alert(caselists.length);
+
+    caseName=getValues(caselists);
+    lablesName=getValues(lables);
+
+
+    alert("http://localhost:8080/view/All/job/USER_"+lablesName+"/buildWithParameters?token="+lablesName+"&LABEL="+lablesName+"&case="+caseName+"&CBTS"+lablesName); 
+    var url = "http://localhost:8080/view/All/job/USER_"+lablesName+"/buildWithParameters?token="+lablesName+"&LABEL="+lablesName+"&case="+caseName+"&CBTS="+lablesName; 
+    xmlHttp = createXMLHttpRequest();
+    xmlHttp.open("POST", url, true);  
+    xmlHttp.setRequestHeader("Content-Type",  
+    "application/x-www-form-urlencoded;");  
+    xmlHttp.send();
+    window.open("http://localhost:8080/view/All/job/USER_"+lablesName) 
+
+}
+
+function getValues(lists) {
+	// alert(lists);
+	var checkedvalue=[]
+    for (var i = 0; i < lists.length; i++) {
+    	if (lists[i].checked) {
+    		checkedvalue.push(lists[i].value) ;
+    	}
+		
+ 
+    }
+ 	return checkedvalue
+}
+function createXMLHttpRequest() {  
+    var xmlHttp;  
+    if (window.XMLHttpRequest) {  
+        xmlHttp = new XMLHttpRequest();  
+        if (xmlHttp.overrideMimeType)  
+            xmlHttp.overrideMimeType('text/xml');  
+    } else if (window.ActiveXObject) {  
+        try {  
+            xmlHttp = new ActiveXObject("Msxml2.XMLHTTP");  
+        } catch (e) {  
+            try {  
+                xmlHttp = new ActiveXObject("Microsoft.XMLHTTP");  
+            } catch (e) {  
+            }  
+        }  
+    }  
+    return xmlHttp;  
+} 
+
+</script>
+</script>
+</head>

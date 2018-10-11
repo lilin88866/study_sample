@@ -1,0 +1,31 @@
+*** Settings ***
+Library           Dialogs
+
+*** variables ***
+${a}              5
+${string}         lilin    # check string
+
+*** Test Cases ***
+lilin
+    Get variable by var
+    ${lilin}    Get variable by srting
+    Get variable by dialog    ${lilin}
+
+*** Keywords ***
+Get variable by var
+    ${lilin}    set variable    e
+    ${lilin}    set variable if    ( ${a} == 2 or ${a}== 5)    a    ${lilin}
+    ${lilin}    set variable if    ${a} == 3    b    ${lilin}
+    ${modify}    set variable    ${lilin}
+    [Return]    ${lilin}
+
+Get variable by srting
+    ${st}    set variable if    '${string} == lilinde'    ok    nok
+    ${time}    get time
+
+Get variable by dialog
+
+[Arguments]
+    ${lilin}
+    Execute Manual Step    pass
+    Get variable by srting

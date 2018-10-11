@@ -1,0 +1,47 @@
+#!/usr/bin/expect
+
+set cmd [lindex $argv 1]
+set ip [lindex $argv 0]
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 _nokfsoperator@$ip
+expect {
+    -timeout 90
+    "assword:" {
+        send "nok_pass\n"
+    } 
+    timeout {
+        send_user "Connection to host $ip timed out on waiting first 'Password:' prompt\n"
+        exit 1
+    }
+}
+expect {
+    -timeout 30
+    "assword:" {
+        send "root_pass\n"
+    }
+    timeout {
+        send_user "Connection to host $ip timed out on waiting second 'Password:' prompt\n"
+        exit 2
+    }
+}
+expect {
+    -timeout 30
+    "#" {
+        send "$cmd\n"
+    }
+    timeout {
+        send_user "Connection to host $ip timed out on waiting prompt before comannd '$cmd' execution\n"
+        exit 3
+    }
+}
+expect {
+    -timeout 30
+    "#" {
+        send "\n"
+        send_user "\nCommand '$cmd' executed on $ip\n"
+    }
+    timeout {
+        send_user "Connection to host $ip timed out on waiting prompt after comannd '$cmd' execution\n"
+        exit 4
+    }
+}

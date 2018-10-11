@@ -1,0 +1,10 @@
+					// $("tr").each(function(i){this.style.backgroundColor=['#ccc','#fff'][i%2]});//隔行换色
+					// $("td").each(function(i){this.style.backgroundColor=['#ccc','#fff'][i%2]});//隔lie换色
+					
+					
+					
+奇偶行换色
+/*.dashtable tr:nth-child(even) td,.dashtable td:nth-child(even) td,.dashtable tr:nth-child(even) th{background-color:#EEEEEE;}*/
+
+/*.dashtable tr:nth-child(odd)  td, .dashtable td:nth-child(odd)  tr,.dashtable tr:nth-child(odd)  th {background-color:#D4BFFF;}*/
+

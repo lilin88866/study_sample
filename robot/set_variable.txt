@@ -1,0 +1,132 @@
+*** Settings ***
+Force Tags        SCT    FZM2CELLONEDSP
+Library           Dialogs
+Library           BuiltIn
+Library           Screenshot    ${TEMPDIR}
+Library           XML
+Library           Collections
+Library           set_list_var
+
+*** variables ***
+${a}              7
+${string}         lilinde de    # check string
+@{list}           1    2    3
+${XML}            c:\\users\\l11li\\appdata\\local\\temp\\RIDEc63l1z.d\\output.xml
+${NS}             <?xml version="1.0" encoding="UTF-8"?>
+${diction}        {"a":"1","b":"2"}
+${TEST_MESSAGE}    ConnectionTimeout:
+${REBOOT_BETWEEN_TEST_CASES_WHEN_FAILED}    True
+${TEST_STATUS}    1
+${REBOOT_BETWEEN_TEST_CASES_WHEN_FAILEDpass}    combinesucess
+${unitNode}       4690
+@{cellindex}      1    2
+${rmNode2}        ${None}
+${rmNode3}        1
+
+*** Test Cases ***
+lilin
+    get variable according parameter    2
+    get variable according parameter
+
+*** Keywords ***
+get variable according parameter
+    [Arguments]    ${index}=${None}
+    # log variables
+    ${rmNode}    set variable    ${index}
+    set suite variable    ${rmNode${index}}    ${rmNode}
+
+Get lilin
+    ${channelType}    set variable    pusech
+    ${channel_csv_exist}    set variable    ${False}
+    ${pusch_csv_exist}    set variable    ${None}
+    ${cell_csv_exist}    set variable    ${True}
+    ${pusch_csv_exist}    set variable if    ${pusch_csv_exist} == ${None}    ${True}    ${False}
+    log variables
+
+Get evalute
+    ${dsp}=    Evaluate    ((${unitNode} >> 4) & 0xf)-2
+
+Get string combine
+    [Arguments]    ${TEST_STATUS}
+    set test variable    ${REBOOT_BETWEEN_TEST_CASES_WHEN_FAILED${TEST_STATUS}}
+    # ${REBOOT_BETWEEN_TEST_CASES_WHEN_FAILED}${TEST_STATUS}    set variable
+
+Get evaluate
+    ${dsp}=    set variable    4
+    [Return]    ${dsp}
+
+Get fail
+    ${TEST_MESSAGE}=    Run Keyword If    ("ConnectionTimeout:" in """${TEST_MESSAGE}""")    set variable    Test execution is stopped due to a fatal error    test case crash. Failure: ${TEST_MESSAGE}    False
+    ${time_var}    set variable    ${sleeptime}
+    log variables
+
+Get rexp
+    run keyword    Should Match    ${string}    lilinde de    Data flow is failed. Failure: ${string}    False
+    #Run Keyword If    ${Calibration_required}    Should Be Equal As Strings    ${calibration_result}    all values ok    Data flow is failed. Failure: ${calibration_result}    False
+
+Get check and or keyword
+    #${REBOOT_REQUIRED}    Set Variable If    (("Setup of the parent suite failed" in """${TEST_MESSAGE}""") or ("Test execution is stopped due to a fatal error" in """${TEST_MESSAGE}""") or("${TEST_STATUS}" == "FAIL" and ("Data flow is failed" not in """${TEST_MESSAGE}"""))) and ("${REBOOT_BETWEEN_CASES_WHENEVER}" == "${True}")    ${True}
+    ${REBOOT_REQUIRED}    Run Keyword If    (("Setup of the parent suite failed" in """${TEST_MESSAGE}""") or ("Test execution is stopped due to a fatal error" in """${TEST_MESSAGE}""") or ("${TEST_STATUS}" == "FAIL")) and ("${REBOOT_BETWEEN_TEST_CASES_WHEN_FAILED}" == "${True}")    Set Variable    ${True}
+
+Get Should Be Equa
+    Should Be Equal As Strings    ${ulResourceInfoRes}    all values ok    Data flow is failed. Failure: ${ulResourceInfoRes}    False
+    Should Be Equal As Strings    @{user_result}[0]    all values ok    Data flow is failed. Failure: @{user_result}[0]    False
+    Should Be Equal As Strings    ${cell_result}    all values ok    Data flow is failed. Failure: ${cell_result}    False
+    ${case_status}=    Run Keyword If    ${Prach_required}    Should Be Equal As Strings    ${prach_result}    all values ok    Data flow is failed. Failure: ${prach_result}
+    ...    False
+    ${case_status}=    Run Keyword If    ${Calibration_required}    Should Be Equal As Strings    ${calibration_result}    all values ok    Data flow is failed. Failure: ${calibration_result}
+    ...    False
+    log variables
+
+Get set variable
+    ${lilin}    set variable    e
+    ${lilin}    set variable if    ( ${a} == 2 or ${a}== 5)    0    ${lilin}
+    ${lilin}    set variable if    ${a} == 3    b    ${lilin}
+    ${modify}    set variable    ${lilin}
+    ${dictionary}    set variable    ${diction}
+    ${lilindevar}=    Run Keyword If    '${lilin}'=='a'    Get variable by srting
+    ${lilindevar}=    Run Keyword If    '${string}'=='lilin'    Get variable by srting1
+    ${lilindevar_should}=    Should Be Equal As Strings    '${lilin}'    'a'    true    false
+    set test variable    ${test_var}    ${None}
+    ${test_var}    set variable    ${diction}
+    log variables
+    [Return]    ${modify}
+
+Get set variable by srting
+    ${st}    set variable if    ("${string}" == "lilin" or "${string}" == "lilinde")    ok    nok
+    ${time}    get time
+    [Return]    ${st}
+
+Get variable by dialog
+    [Arguments]    ${lo}=5
+    Execute Manual Step    ${lo}_lilin
+
+Get variable by list
+    @{lilin}    set variable    @{list}
+    : FOR    ${scalar}    IN    @{lilin}
+    \    ${scalar}    convert to string    ${scalar}
+    \    ${lilin_sc}    set variable if    '${scalar}' == '${2}'    a    e
+    \    ${lilinde}    set variable    ${lilin_sc_${scalar}}
+
+Get screenshot
+    Take Screenshot
+
+Get xml
+    ${rt}    Parse XML    ${NS}
+    Should Be Equal    ${rt.tag}    ?xml
+    ${root}    Parse XML    ${XML}
+    Remove Element Attribute    ${XML}    xml
+    ${first}=    Get Element    ${root}    suite
+    #rebot --removekeywords all output.xml
+
+Get For Loop
+    @{lilin_list}    setup_list_variable    1
+    : FOR    ${lilin}    IN    @{lilin_list}
+    \    ${ lilin_loop}    set variable    ${lilin}
+    \    ${ lilin_no}    set variable    1
+
+Get arg varibale
+    ${get_lilin}    Get variable value    ${var_lilin}
+
+Get mulitiply
+    ${c}=    set variable    9*4

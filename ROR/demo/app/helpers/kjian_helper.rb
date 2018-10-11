@@ -1,0 +1,2 @@
+module KjianHelper
+end

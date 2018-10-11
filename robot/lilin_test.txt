@@ -1,0 +1,25 @@
+*** Settings ***
+Library           Collections
+Library           BuiltIn
+
+*** Variables ***
+                  4
+@{vectorLists}    1    2    3
+${TARGET_DEPLOYMENT}    2cell8pipefsmr4uldspcomp
+${cellNum}        2
+
+*** Test Cases ***
+lilin
+    Generic softbitcomp attach process    @{vectorLists}
+
+*** Keywords ***
+Generic softbitcomp attach process
+    [Arguments]    @{vectorLists}
+    ${puschAdress}=    set variable    0x1246
+    ${puschAdress}    run keyword if    "${TARGET_DEPLOYMENT}"=="2cell8pipefsmr4uldspcomp"    set variable if    ${cellNum}==1    0x1236    ${cellNum}==2
+    ...    0x1266    ELSE IF    "${TARGET_DEPLOYMENT}"!="2cell8pipefsmr4uldspcomp"    set variable    0x1246
+
+Generic softbitcomp attach subprocess
+    [Arguments]    ${cellNum}    @{serverlists}
+    : FOR    ${serverCellId}    IN    @{serverlists}
+    \    ${serverCellId}    set variables    ${cellNum}

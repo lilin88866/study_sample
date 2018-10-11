@@ -1,0 +1,11 @@
+  <% for item in @cart.items %>
+  	<tr border="8">
+  		<td><%=h item.quantity %></td>
+  		<td>&times</td>
+  		<td><%=h item.product.price %></td>
+  		<td>&times</td>
+  		<td class="item-price"><%=h item.title %></td>
+  	</tr></br>
+
+    <!-- <li><%= item.quantity %> &times; <%=h item.title %></li> -->
+  <% end %>

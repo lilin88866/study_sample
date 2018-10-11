@@ -1,0 +1,159 @@
+node('master'){
+    stage('Build') {
+        echo 'GIT_COMMIT'
+        try {
+                build job: 'TITAN_Build', parameters: [string(name: 'Revision', value: 'xxx'), string(name: 'CBTS_Build', value: env.CBTS_Build)]
+            } catch(err) {
+                echo 'Titan Build failed, please check it!'
+                throw err
+            }
+    }
+}
+node('TITAN_TEST'){
+    stage('test prepare') {
+        try{
+            cleanWs deleteDirs: true, patterns: [[pattern: 'logs', type: 'INCLUDE']]
+            cleanWs deleteDirs: true, patterns: [[pattern: 'Build_Tag', type: 'INCLUDE']]
+            copyArtifacts filter: 'docker_tag.txt', fingerprintArtifacts: true, projectName: 'TITAN_Build', selector: lastCompleted(), target: 'Build_Tag'
+            docker_tag=readFile 'Build_Tag/docker_tag.txt'
+            echo "${docker_tag}"
+           //sh '''sudo echo "nameserver 10.56.126.36" >> /etc/resolv.conf
+           //sudo echo "nameserver 10.171.8.4" >> /etc/resolv.conf'''
+           //checkout changelog: false, poll: false, scm: [$class: 'SubversionSCM', additionalCredentials: [], excludedCommitMessages: '', excludedRegions: '', excludedRevprop: '', excludedUsers: '', filterChangelog: false, ignoreDirPropChanges: false, includedRegions: '', locations: [[credentialsId: 'd5b61e30-bd5b-42d7-929f-0ef747b96488', depthOption: 'infinity', ignoreExternalsOption: false, local: 'WORKSPACE', remote: 'https://svne1.access.nsn.com/isource/svnroot/btsauto/hran_ta/branches/TITAN_TA']], workspaceUpdater: [$class: 'UpdateUpdater']]
+        } catch (err) {
+            echo "checkout test case failed!"
+            throw err
+       }  
+    }
+    stage('Deployment') {
+        withEnv(['PYTHONPATH=$PATH:WORKSPACE/testsuite/TITAN/libraries']) {
+            //sh 'pybot -L trace -d logs/deployment -T -t CBTS_TITAN_Deployment WORKSPACE/testsuite/TITAN/TITIAN.robot'
+            //copyArtifacts filter: '*.tgz, P_GIT_REV.txt', fingerprintArtifacts: true, flatten: true, projectName: 'TITAN_Build', selector: lastSuccessful()
+            //sh 'pybot -L trace -d logs/deployment -T -t empty WORKSPACE/testsuite/TITAN/TITIAN.robot'
+            try {
+                titan_status = sh (script:"echo 1",returnStdout: true).trim()
+                if(env.CBTS_Build != "0"){
+                    git branch: 'CBTS18', url: 'ssh://xmei@gerrit.ext.net.nokia.com:29418/MN/CBTS/CBTS_PCI_Framwork'
+                    echo "${env.WORKSPACE}"
+                    echo "${env.CBTS_Build}"
+                    def cmd="python  ${env.WORKSPACE}/framework/ci/run_report.py Get_CBTS_Test_Status ${env.CBTS_Build}"
+                    echo "${cmd}"
+                    titan_status=sh (script:"${cmd}",returnStdout: true).trim()
+                }
+                echo "${titan_status}"
+                
+                if (titan_status.toBoolean()){
+                    build job: 'CBTS_Deployment', parameters: [string(name: 'CBTS_Build', value: env.CBTS_Build)]
+                }
+               
+                //build job: 'TITAN_Deployment', parameters: [string(name: 'CBTS_Build', value: env.CBTS_Build)]
+                //publishTestResults('logs/Deployment')
+            } catch(err){
+                echo "Titan deployment failed, please check it"
+                throw err
+            }
+        }
+    }
+    stage('Commission') {
+        withEnv(['PYTHONPATH=$PATH:WORKSPACE/testsuite/TITAN/libraries']) {
+            //sh 'pybot -L trace -d logs/Install -T -t empty WORKSPACE/testsuite/TITAN/TITIAN.robot'
+		    try {
+               build job: 'CBTS_Commission', parameters: [string(name: 'CBTS_Build', value: env.CBTS_Build)]
+               //publishTestResults('logs/Commission')
+		    }catch (err){
+                echo "Titan Commission failed"
+                throw err
+           }
+        }
+    }
+   
+   stage('1Rap_3Cell') {
+       withEnv(['PYTHONPATH=$PATH:WORKSPACE/testsuite/TITAN/libraries']) {
+           //sh 'pybot -L trace -d logs/RunCase -T -t empty WORKSPACE/testsuite/TITAN/TITIAN.robot'
+		   try {
+               build job: 'TITAN_Basic_1Rap_3Cell', parameters: [string(name: 'docker_tag', value: "${docker_tag}")]
+               //publishTestResults('logs/RunCase')
+               }catch (err){
+                   echo "Titan 1Rap_3Cell failed"
+                   throw err
+               }
+        }
+    }
+    stage('3UE_attach') {
+        withEnv(['PYTHONPATH=$PATH:WORKSPACE/testsuite/TITAN/libraries']) {
+            //sh 'pybot -L trace -d logs/RunCase -T -t empty WORKSPACE/testsuite/TITAN/TITIAN.robot'
+		    try {
+                build job: 'TITAN_Basic_3UE_attach', parameters: [string(name: 'docker_tag', value: "${docker_tag}")]
+                //publishTestResults('logs/RunCase')
+		    }catch (err) {
+		        echo "Titan 1UE_attach failed"
+		        throw err
+		    }
+        }
+    }
+    stage('DLTP_450M') {
+        withEnv(['PYTHONPATH=$PATH:WORKSPACE/testsuite/TITAN/libraries']) {
+		    try {
+                build job: 'TITAN_Capacity_DLTP_450M', parameters: [string(name: 'docker_tag', value: "${docker_tag}")]
+                //publishTestResults('logs/RunCase')
+		    }catch (err) {
+		        echo "Titan DLTP_450M failed"
+		        throw err
+		    }
+        }
+    }
+    stage('ULTP_225M') {
+       withEnv(['PYTHONPATH=$PATH:WORKSPACE/testsuite/TITAN/libraries']) {
+		   try {
+               build job: 'TITAN_Capacity_ULTP_225M', parameters: [string(name: 'docker_tag', value: "${docker_tag}")]
+               //publishTestResults('logs/RunCase')
+		   }catch(err) {
+		       echo "Titan ULTP_225M failed"
+    	       throw err
+		   }
+       }
+   }
+   stage('3UE_detach') {
+       withEnv(['PYTHONPATH=$PATH:WORKSPACE/testsuite/TITAN/libraries']) {
+		   try {
+               build job: 'TITAN_Basic_3UE_detach', parameters: [string(name: 'docker_tag', value: "${docker_tag}")]
+               //publishTestResults('logs/RunCase')
+		   }catch(err){
+		       echo "Titan 1UE_detach failed"
+		       throw err
+		   }
+       }
+   }
+   stage('2520UE_attach') {
+       withEnv(['PYTHONPATH=$PATH:WORKSPACE/testsuite/TITAN/libraries']) {
+		   try {
+               build job: 'TITAN_Capacity_2520UE', parameters: [string(name: 'docker_tag', value: "${docker_tag}")]
+               //publishTestResults('logs/RunCase')
+		   }catch(err) {
+		       echo "Titan 2520UE_attach failed"
+		       throw err
+		   }
+       }
+   }
+   stage('Release_note') {
+       try {
+           build job: 'TITAN_Release_Note', parameters: [string(name: 'docker_tag', value: "${docker_tag}")]
+           //publishTestResults('logs')
+	   }catch(err) {
+		   echo "Titan Release_Note failed"
+	   }
+   }
+}
+
+void publishTestResults(String outputDirectory) {
+step([
+        $class           : 'hudson.plugins.robot.RobotPublisher',
+        outputPath       : outputDirectory,
+        passThreshold    : 100,
+        unstableThreshold: 100,
+        otherFiles       : '',
+        reportFileName   : 'report*.html',
+        logFileName      : 'log*.html',
+        outputFileName   : 'output*.xml'
+    ])
+}

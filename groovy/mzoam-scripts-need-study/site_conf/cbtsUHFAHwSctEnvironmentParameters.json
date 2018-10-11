@@ -1,0 +1,62 @@
+{
+    "openstackParameters": {
+        "sshConnection": {
+            "account": {
+                "username": "stack",
+                "password": "nokia123"
+            },
+            "address": "10.70.36.27"
+        },
+        "project": {
+            "account": {
+                "username": "CBTS2user",
+                "password": "system123",
+                "projectId": "CBTS2"
+            },
+            "address": "10.70.36.226"
+        },
+        "nova": {
+            "useNovaOptions": true,
+            "authUrl": "http://10.70.36.226:5000/v3",
+            "projectDomainName": "Default",
+            "userDomainName": "Default",
+            "endPointType": "publicURL",
+            "oamInterfaceName": "oam"
+        }
+    },
+    "vmsConnectionParameters": {
+        "account": {
+            "username": "root",
+            "password": "root_pass"
+        },
+        "managementIp": "dynamic",
+        "vms": {
+            "ces-0": {
+                "address": "vbts-rcp20-2-ces-0.local",
+                "patch": true
+            },
+            "ues-0": {
+                "address": "vbts-rcp20-2-ues-0.local",
+                "patch": true
+            },
+            "ccp-0": {
+                "address": "vbts-rcp20-2-ccp-0.local",
+                "patch": true
+            },
+            "oam-0": {
+                "address": "vbts-rcp20-2-oam-0.local",
+                "patch": true
+            }
+        }
+    },
+    "robotTestParameters": {
+        "cbtsName": "vBTS-RCP20-2",
+        "cellOnAirTimeout": "10min"
+    },
+    "ueTestParameters": {
+        "testType": "ping",
+        "deviceId": "2fb9ac32",
+        "pingTarget": "30.61.20.254"
+    },
+    "fsmVersion": "fsm4"
+}

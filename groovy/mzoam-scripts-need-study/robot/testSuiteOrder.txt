@@ -1,0 +1,7 @@
+# ---------------------------------------------------------
+# Test suite execution order and location definition
+# ---------------------------------------------------------
+./testcases/00__commission_and_cell_on_air.robot
+./SCTEITests/testCases/04__faultManagementTestCases.robot
+./testcases/01__ultracaller_ue_tests.robot
+./testcases/20__snapshot.robot

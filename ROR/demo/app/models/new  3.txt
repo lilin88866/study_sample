@@ -1,0 +1,5 @@
+1 rails g model event name:string description:text is_public:boolean capacity:integer
+
+2 bundle exec rake db:migrate 
+
+3 rails g controller events£¬

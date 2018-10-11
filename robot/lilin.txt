@@ -1,0 +1,60 @@
+*** Settings ***
+Library           BuiltIn
+Library           OperatingSystem
+Library           Collections
+Library           lilin_test    ${TEST_CASE}
+
+*** Variables ***
+@{neighborCellInfo.lnCelId}    2    3
+@{neighborCellInfo.lCelId}    2    3
+@{neighborCellInfo.ulPhyNeighborCellAddr}    0    0
+@{neighborCellInfo.numOfRxPowerScaling}    2    2
+@{neighborCellInfo.RxPowerScaling_0}    11722    22222
+@{neighborCellInfo.rxAntIndex_0}    0    0
+@{neighborCellInfo.RxPowerScaling_1}    11722    22222
+@{neighborCellInfo.rxAntIndex_1}    1    1
+@{neighborCellInfo.RxPowerScaling_2}    0    0
+@{neighborCellInfo.rxAntIndex_2}    2    2
+@{neighborCellInfo.RxPowerScaling_3}    0    0
+@{neighborCellInfo.rxAntIndex_3}    3    3
+@{neighborCellInfo.RxPowerScaling_4}    0    0
+@{neighborCellInfo.rxAntIndex_4}    4    4
+@{neighborCellInfo.RxPowerScaling_5}    0    0
+@{neighborCellInfo.rxAntIndex_5}    5    5
+@{neighborCellInfo.RxPowerScaling_6}    0    0
+@{neighborCellInfo.rxAntIndex_6}    6    6
+@{neighborCellInfo.RxPowerScaling_7}    0    0
+@{neighborCellInfo.rxAntIndex_7}    7    2222
+${3}              3
+
+*** Test Cases ***
+Practice grammar
+    ${poolNum}    set variable    3
+    ${dict}    Create Dictionary
+    ${dict}    Set To Dictionary    ${dict}    {pool}=pool_${poolNum}    startTimeFlagUeId_cell2=0
+    ${dict}    Set To Dictionary    ${dict}    3=pool_${poolNum}    4=0
+    Set Test Variable    ${PHY_AddressConfigRespDict}    ${None}
+    ${pool}    set variable    pool_${poolNum}
+    ${startTimeFlagUeIdDicts}    Create Dictionary    ${pool}=pool_${poolNum}    startTimeFlagUeId_cell2=0
+    #LILIN
+    SetupAllCompNeighborCellAttach    2
+
+*** Keywords ***
+Get CompNeighborCell Attach Params for TM1209_UDconf2_3Cell_20M_IRC_Comp_2DSP_2PIPE
+    [Arguments]    ${neighborCellNum}
+    ${neighborCellInfo}    Create Dictionary    neighborCellInfo.lnCelId    @{neighborCellInfo.lnCelId}[${neighborCellNum}]    neighborCellInfo.lCelId    @{neighborCellInfo.lCelId}[${neighborCellNum}]    neighborCellInfo.lCelId
+    ...    @{neighborCellInfo.lCelId}[${neighborCellNum}]    neighborCellInfo.ulPhyNeighborCellAddr    @{neighborCellInfo.ulPhyNeighborCellAddr}[${neighborCellNum}]    neighborCellInfo.numOfRxPowerScaling    @{neighborCellInfo.numOfRxPowerScaling}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{0}.rxAntIndex
+    ...    @{neighborCellInfo.rxAntIndex_0}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{0}.rxPowerScaling    @{neighborCellInfo.RxPowerScaling_0}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{1}.rxAntIndex    @{neighborCellInfo.rxAntIndex_1}[${neighborCellNum}]    neighborCellInfo.RxPowerScaling{1}.rxPowerScaling
+    ...    @{neighborCellInfo.RxPowerScaling_1}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{2}.rxAntIndex    @{neighborCellInfo.rxAntIndex_2}[${neighborCellNum}]    neighborCellInfo.RxPowerScaling{2}.rxPowerScaling    @{neighborCellInfo.RxPowerScaling_2}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{3}.rxAntIndex
+    ...    @{neighborCellInfo.rxAntIndex_3}[${neighborCellNum}]    neighborCellInfo.RxPowerScaling{3}.rxPowerScaling    @{neighborCellInfo.RxPowerScaling_3}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{4}.rxAntIndex    @{neighborCellInfo.rxAntIndex_4}[${neighborCellNum}]    neighborCellInfo.RxPowerScaling{4}.rxPowerScaling
+    ...    @{neighborCellInfo.RxPowerScaling_4}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{5}.rxAntIndex    @{neighborCellInfo.rxAntIndex_5}[${neighborCellNum}]    neighborCellInfo.RxPowerScaling{5}.rxPowerScaling    @{neighborCellInfo.RxPowerScaling_5}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{6}.rxAntIndex
+    ...    @{neighborCellInfo.rxAntIndex_6}[${neighborCellNum}]    neighborCellInfo.RxPowerScaling{6}.rxPowerScaling    @{neighborCellInfo.RxPowerScaling_6}[${neighborCellNum}]    neighborCellInfo.rxPowerScaling{7}.rxAntIndex    @{neighborCellInfo.rxAntIndex_7}[${neighborCellNum}]    neighborCellInfo.RxPowerScaling{7}.rxPowerScaling
+    ...    @{neighborCellInfo.RxPowerScaling_7}[${neighborCellNum}]
+    [Return]    ${neighborCellInfo}
+
+SetupAllCompNeighborCellAttach
+    [Arguments]    ${num_of_neighborCell}
+    : FOR    ${neighborCellNum}    IN RANGE    ${num_of_neighborCell}
+    \    ${neighborCellInfo}=    Get CompNeighborCell Attach Params for TM1209_UDconf2_3Cell_20M_IRC_Comp_2DSP_2PIPE    ${neighborCellNum}
+    \    ${PHY_UlCompNeighborCellDetachReq}    Set Variable    ${neighborCellInfo}
+    \    Log Variables

@@ -1,0 +1,2 @@
+module KongjsHelper
+end

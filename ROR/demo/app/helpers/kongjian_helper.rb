@@ -1,0 +1,2 @@
+module KongjianHelper
+end

@@ -1,0 +1,81 @@
+{
+    "openstackParameters": {
+        "sshConnection": {
+            "account": {
+                "username": "hranuser12",
+                "password": "systeM!23"
+            },
+            "address": "10.17.112.164"
+        },
+        "project": {
+            "account": {
+                "username": "hranuser12",
+                "password": "systeM!23",
+                "projectId": "hran12"
+            },
+            "address": "10.17.112.164"
+        },
+        "nova": {
+            "openrcFile": "./openrc.hranuser12",
+            "oamInterfaceName": "extnet-vlan-3"
+        },
+        "stackName": "cbts3403"
+    },
+    "vmsConnectionParameters": {
+        "account": {
+            "username": "root",
+            "password": "root_pass"
+        },
+        "managementIp": "logical",
+        "vms": {
+            "oam-0": {
+                "address": "CBTS18A-3403-OAM-0.local",
+                "patch": true
+            },
+            "oam-1": {
+                "address": "CBTS18A-3403-OAM-1.local",
+                "patch": true
+            },
+            "ces-0": {
+                "address": "CBTS18A-3403-CES-0.local",
+                "patch": true
+            },
+            "ues-0": {
+                "address": "CBTS18A-3403-UES-0.local",
+                "patch": true
+            },
+            "ccp-0": {
+                "address": "CBTS18A-3403-CCP-0.local",
+                "patch": true
+            },
+            "ccp-1": {
+                "address": "CBTS18A-3403-CCP-1.local",
+                "patch": true
+            },
+            "cpif-0": {
+                "address": "CBTS18A-3403-CPIF-0.local",
+                "patch": true
+            },
+            "cpif-1": {
+                "address": "CBTS18A-3403-CPIF-1.local",
+                "patch": true
+            },
+            "db-0": {
+                "address": "CBTS18A-3403-DB-0.local",
+                "patch": false
+            },
+            "db-1": {
+                "address": "CBTS18A-3403-DB-1.local",
+                "patch": false
+            }
+        }
+    },
+    "robotTestParameters": {
+        "cbtsName": "MZBTS-3403",
+        "cellOnAirTimeout": "15min"
+    },
+    "ueTestParameters": {
+        "testType": "SKIPPED"
+    },
+    "fsmVersion": "fsm4"
+}

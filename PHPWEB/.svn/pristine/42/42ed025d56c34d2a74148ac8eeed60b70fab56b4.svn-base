@@ -1,0 +1,116 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+<script src="json2.js" type="text/javascript"></script>
+<script src="json_parse.js" type="text/javascript"></script>
+
+<script src="jquery.min.js" type="text/javascript"></script>
+<script src="highcharts.js" type="text/javascript"></script>
+<script src="drawChart.js" type="text/javascript"></script>
+<script src="clienthint.js" type="text/javascript"></script>
+<link rel="stylesheet" type="text/css" href="latency.css" />
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+    <title>latency and cpuload server</title>
+</head>
+
+<body>
+    <div class="logo"></div>
+    <div class="title"><h1>ULPHY latency and cpuload tracing system</h1></div>
+    <!-- <h2 class="note"><p>&nbsp;<p></h2> -->
+    <div class="selectPart">
+        <div>
+            <select id="branchSelect" onchange="getBranchSelect(this.value)">
+            <option value="TRUNK">TRUNK</option>
+            <option value="RL55">RL55</option>
+            <option value="TL15A">TL15A</option>
+            <option value="TL16">TL16</option>
+			<option value="TL16A">TL16A</option>
+            </select>
+          
+        </div>
+        <div class="combobx">
+            <!-- <h2 class="note"><p>&nbsp;<p></h2> -->
+
+            <input type="text" name="input" id="inputinfo" style="width:447px;POSITION: absolute" onkeyup="showCaseName(this.value)" placeholder="please input case,like:2pipe" onfocus="this.value=''" >
+            <select  id="txtHint" onchange="showSelect(this.value)" style="width:467px;CLIP: rect(auto auto auto auto);" size="1.9">
+            <option value="1" title="1"></option>
+            </select>
+        </div>
+
+        <div class="combobx">
+            <!-- <h2 class="note"><p>&nbsp;<p></h2> -->
+
+            <a>selectFrom&nbsp&nbsp&nbsp</a>
+            <input type="text" name="input" id="inputinfoStar" style="width:50px;POSITION: relative"  placeholder="0" onfocus="this.value=''" onchange="showSelectNum()">
+            <a>&nbsp&nbsp&nbspTo&nbsp&nbsp&nbsp</a>
+            <input type="text" name="input" id="inputinfoEnd" style="width:50px;POSITION: relative" placeholder="60" onfocus="this.value=''" onchange="showSelectNum()" >
+
+        </div>
+
+        
+        <div id="diffChannel" style='width:350px'>
+            <ul>
+                <li><a class="tabs" id="channel" onclick="" href="javascript:switchbox('channel','channelSelect','no');">latency</a>
+                </li>
+                <li><a class="tabs" id="dsp" onclick="" href="javascript:switchbox('dsp','dspSelect','no');">cpuload</a>
+                </li>
+            </ul>
+            <div id='selectSwitchBox'></div>
+        </div>
+
+
+    </div>
+
+    <div id="showCase" align="center"></div>
+    <div class="footer">
+        Copyright © 2013 NSN Inc. All rights reserved. Any problem, contact
+            <a href="mailto:I_EXT_MBB_GLOBAL_LTE_TDD_RUBY@internal.nsn.com;">RUBY TEAM</a>
+        to get support! 
+    </div>
+   <!--  <b class="footer"><p>Copyright © 2013 NOKIA Inc. All rights reserved. Any problem, contact RUBY TEAM to get support! </p></b> -->
+
+<script>
+    var staticSwitchbox = 'channel';
+    $(document).ready(function(){
+        var branchValue = $("#branchSelect").val();
+        getBranchSelect(branchValue);
+        switchbox('channel','channelSelect','yes');
+        $("#inputinfoStar").val("0");
+        $("#inputinfoEnd").val("60");
+
+    });
+
+    var funPlaceholder = function(element) {
+        var placeholder = '';
+        if (element && !("placeholder" in document.createElement("input")) && (placeholder = element.getAttribute("placeholder"))) {
+            element.onfocus = function() {
+                if (this.value === placeholder) {
+                    this.value = "";
+                }
+                this.style.color = '';
+            };
+            element.onblur = function() {
+                if (this.value === "") {
+                    this.value = placeholder;
+                    this.style.color = 'graytext';    
+                }
+            };
+
+            if (element.value === "") {
+                element.value = placeholder;
+                element.style.color = 'graytext';    
+            }
+        }
+    };
+
+    funPlaceholder($("#inputinfo").html());
+
+
+
+</script>
+</body>
+</html>
+

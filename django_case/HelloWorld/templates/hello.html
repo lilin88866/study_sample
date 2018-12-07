@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>菜鸟教程(runoob.com)</title>
+</head>
+<body>
+    <form action="/search_get" method="get" class="getclass">
+    	{% csrf_token %}
+        <input type="text" name="q">
+        <input type="submit" value="search">
+    </form>
+    <p></p>
+    <p>{{ rlt }}</p>
+    <form action="/search_post" method="post">
+        {% csrf_token %}
+        <input type="text" name="q">
+        <input type="submit" value="Submit">
+    </form>
+ 
+    <p>{{ rlt }}</p>
+
+    <h1>Hello World!</h1>
+    <p>测试模板包含</p>
+    {% block mainbody %}
+       <p>original</p>
+    {% endblock %}
+</body>
+</html>

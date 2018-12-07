@@ -1,0 +1,17 @@
+{%extends "hello.html"%}#必须在最开头
+<!DOCTYPE html>
+<html>
+<head>
+	<title>{{title}}</title>
+</head>
+<body>
+
+	{% block mainbody %}
+	<p>继承了 hello.html 文件</p>
+	{% endblock %}
+	<h1>{{head}}</h1>
+	<h1>{{body}}</h1>
+	
+
+</body>
+</html>

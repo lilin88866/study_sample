@@ -1,0 +1,133 @@
+body{
+    min-width: 1200px;
+    width: auto;
+    margin: 0px;
+    border: 0px;
+    padding: 0px;
+}
+
+.logo{
+    float: left;
+    margin-left: 80px;
+    border: 0px;
+    margin-top: -5px;
+    background: url('images/globalheader_logo.png') no-repeat;
+    width: 130px;
+    height:70px;
+}
+.title{
+    border: 1px solid #ffffff;
+    height: 70px;
+    margin: 0px 0px 20px 0px;
+    padding-left: 100px;
+    background-color: #6699CC;
+}
+.title h1{
+    color: #003366;
+    text-align: center;
+}
+.footer{
+    margin-top: 10px;
+    background-color: #6699CC;
+    color: #000000;
+    padding: 6px 0px 6px 0px;
+    text-align: center;
+}
+
+.footer a:hover, .footer a:active
+{
+    background-color:#000;
+}
+
+#showCase{
+    clear: both;
+    height: 500px;
+}
+
+
+.selectPart{
+    width: 1500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.selectPart div{
+    display: inline;
+    margin-left: 50px;
+    float: left;
+}
+
+#selectSwitchBox{
+    margin-left:0px;
+    width:350px;
+    border:1px;
+}
+
+#branchSelect{
+    left:50px;
+}
+
+#diffChannel{
+    margin-left: 156px;
+    width:300px;
+}
+
+/*.combobx{
+    margin-top: -25px;
+    width: 600px;
+}*/
+
+/*.note{
+    color: red;
+    height: 30px;
+}*/
+
+#inputinfo{
+    z-index: 20;
+}
+#txtHint{
+    position: relative;
+}
+
+ul
+{
+    text-align: left;
+    list-style-type:none;
+    margin:0;
+    padding:0;
+}
+
+li
+{
+    display:inline;
+}
+
+input{
+    padding: 1px;
+}
+
+#diffChannel a
+{
+    text-decoration:none;
+}
+
+#diffChannel a:link, #diffChannel a:visited
+{
+    width:100px;
+    color: #778899;
+    font-weight:bold;
+    text-align:center;
+    text-decoration:none;
+}
+
+#diffChannel a:hover, #diffChannel a:active
+{
+    background-color:#bebebe;
+}
+
+.swithbox
+{
+    color: #000000;
+    border: solid 0.5px;
+    background-color:#bebebe;
+}

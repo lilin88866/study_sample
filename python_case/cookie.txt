@@ -1,0 +1,13 @@
+# Netscape HTTP Cookie File
+# http://curl.haxx.se/rfc/cookie_spec.html
+# This is a generated file!  Do not edit.
+
+.login.microsoftonline.com	TRUE	/	TRUE		esctx	AQABAAAAAACEfexXxjamQb3OeGQ4Gugv9lpneLgnSmD-_fdnN9gNXI_eNFu-isCJTayp7uXAueSj89IlGZmS3DAtyFstxXKwBGHprteko4bPRcyk0GDCszqVV3EnS_mPFHfxjlVi3HuK40k4R9I3da4OaYDfYHCETw0zyNpdg9dFkq8jcL-v0z91uwa6L6dP49GKsBkdan8gAA
+.office.com	TRUE	/	TRUE	1581320789	MUID	220042D46E39684020344E326FE669D0
+login.microsoftonline.com	FALSE	/	TRUE	1550216790	buid	AQABAAEAAACEfexXxjamQb3OeGQ4GugvZ2iDgf6lukcuDoD63OlQPmscNHpZj0nLhqS2qIbaBIw6E4CIyrmg1JC40lKXav-y3di-i86xBcuqkatNdbTYdzIeF9UrTq8HuG9YAsysg1QgAA
+login.microsoftonline.com	FALSE	/	TRUE	1550216790	fpc	AXwEncPh6F9KkFCZvnaiAEl9Hyj2AQDgyoa6hnvWCA
+login.microsoftonline.com	FALSE	/	TRUE		stsservicecookie	ests
+login.microsoftonline.com	FALSE	/	TRUE		x-ms-gateway-slice	002
+www.office.com	FALSE	/	TRUE		OH.DCAffinity	OH-weu
+www.office.com	FALSE	/	TRUE		OH.SID	6fd82eae-3323-420c-8c70-e406c1d55d10
+www.office.com	FALSE	/	TRUE		OpenIdConnect.nonce.RGxCoM50PDWMkQGxoPVL2pm8VUQlPUlt7O9BThIDim4%3D	WjZlcU9oMmdUd3RqcDdWM2d5X2JReDRXaGlnQjdwUERtQUN5Ni1SdnNZaVh5LUJwdC1uRWM4Z1g5bjlHU09OcENaUFhxT0t0TXNSMjZ3RFhzdFlzYUdxbVdvLU5aaFNqeGR0UUJRUWlVSVMxTW1VRGUtUkZzQjZsbXBzczk3cG8tbWlzWmx4emhxd19iMUF1ZnVjRHBFQVVlb25PenJYZ1UxSjRfRmsyQXdOVVdLQ0hfVjc5LUlLeEhxZlNhSUpWRnF4OTV3TlVCZmlpUkN3NkNsMWxFc1NMTjBWQXlzY1hBUkoyOFJvZW9QZ28xOS1RVGY2WHgyd1dMRnUzSkRhSg%3D%3D

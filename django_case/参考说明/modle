@@ -1,0 +1,29 @@
+基本数据访问
+
+参考：http://docs.30c.org/djangobook2/chapter05/
+
+
+
+一旦你创建了模型，Django自动为这些模型提供了高级的Python API。 运行 python manage.py shell 并输入下面的内容试试看：
+
+>>> from books.models import Publisher
+>>> p1 = Publisher(name='Apress', address='2855 Telegraph Avenue',
+...     city='Berkeley', state_province='CA', country='U.S.A.',
+...     website='http://www.apress.com/')
+>>> p1.save()
+>>> p2 = Publisher(name="O'Reilly", address='10 Fawcett St.',
+...     city='Cambridge', state_province='MA', country='U.S.A.',
+...     website='http://www.oreilly.com/')
+>>> p2.save()
+>>> publisher_list = Publisher.objects.all()
+>>> publisher_list
+[<Publisher: Publisher object>, <Publisher: Publisher object>]
+这短短几行代码干了不少的事。 这里简单的说一下：
+
+首先，导入Publisher模型类， 通过这个类我们可以与包含 出版社 的数据表进行交互。
+
+接着，创建一个`` Publisher`` 类的实例并设置了字段`` name, address`` 等的值。
+
+调用该对象的 save() 方法，将对象保存到数据库中。 Django 会在后台执行一条 INSERT 语句。
+
+最后，使用`` Publisher.objects`` 属性从数据库取出出版商的信息，这个属性可以认为是包含出版商的记录集。 这个属性有许多方法， 这里先介绍调用`` Publisher.objects.all()`` 方法获取数据库中`` Publisher`` 类的所有对象。这个操作的幕后，Django执行了一条SQL `` SELECT`` 语句。

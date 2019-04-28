@@ -1,0 +1,23 @@
+{% extends "polls/base.html" %}
+
+{% block searchform %}
+block searchform
+{% if error %}
+    **<p style="color: red;">Please submit a search term.</p>**
+{% endif %}
+
+<form action="search_form" method="get">
+	<input type="text" name="search" value="">
+	<input type="submit" value="submit">
+</form>
+{% endblock %}
+
+{% block table %}
+The block table
+	{{context.question_text}}
+<table border="2" bgcolor="red">
+	{% for key,value in context %}
+	<tr><td>{{context.question_text}}</td><td>{{value}}</td></tr>
+	{% endfor %}
+</table>
+{% endblock %}                                                                                                                                                                                                

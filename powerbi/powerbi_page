@@ -1,0 +1,106 @@
+(p as number) as table =>
+let
+    源 = Json.Document(Web.Contents("http://10.157.9.192/api/build/?page=" & (Number.ToText(p)))),
+    results = 源[results],
+    转换为表 = Table.FromList(results, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    #"展开的“Column1”" = Table.ExpandRecordColumn(转换为表, "Column1", {"pk", "rlabel", "date", "url", "result", "product", "release", "nominations", "candidate"}, {"pk", "rlabel", "date", "url", "result", "product", "release", "nominations", "candidate"}),
+    #"展开的“nominations”" = Table.ExpandListColumn(#"展开的“Column1”", "nominations"),
+    #"展开的“release”" = Table.ExpandRecordColumn(#"展开的“nominations”", "release", {"name"}, {"name"}),
+    #"展开的“product”" = Table.ExpandRecordColumn(#"展开的“release”", "product", {"name"}, {"name.1"}),
+    #"展开的“nominations”1" = Table.ExpandRecordColumn(#"展开的“product”", "nominations", {"pk", "name", "date"}, {"pk.1", "name.2", "date.1"})
+in
+    #"展开的“nominations”1"
+
+
+
+
+
+(page as number) as table =>
+let
+    Source = Json.Document(Web.Contents("http://hetranwall.eecloud.dynamic.nsn-net.net/api/builds/?", [Query=[page=Number.ToText(page)]])),
+    results = Source[results],
+    #"Converted to Table" = Table.FromList(results, Splitter.SplitByNothing(), null, null, ExtraValues.Error)
+in
+    #"Converted to Table"
+
+
+let
+    Iterate_pages = List.Generate( ()=>
+        [Result= try GetData(1) otherwise null, Page=1],
+      each [Result] <> null,
+      each [Result = try GetData([Page]+1) otherwise null, Page =[Page]+1],
+      each [Result]),
+    #"Converted to Table" = Table.FromList(Iterate_pages, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    #"Expanded Column1" = Table.ExpandTableColumn(#"Converted to Table", "Column1", {"Column1"}, {"Column1.Column1"}),
+    #"Expanded Column1.Column1" = Table.ExpandRecordColumn(#"Expanded Column1", "Column1.Column1", {"pk", "rlabel", "date", "result", "product", "release", "nominations"}, {"Column1.Column1.pk", "Column1.Column1.rlabel", "Column1.Column1.date", "Column1.Column1.result", "Column1.Column1.product", "Column1.Column1.release", "Column1.Column1.nominations"}),
+    #"Renamed Columns" = Table.RenameColumns(#"Expanded Column1.Column1",{{"Column1.Column1.pk", "Build_id"}, {"Column1.Column1.rlabel", "rlabel"}}),
+    #"Expanded Column1.Column1.product" = Table.ExpandRecordColumn(#"Renamed Columns", "Column1.Column1.product", {"name"}, {"Column1.Column1.product.name"}),
+    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Column1.Column1.product",{{"Column1.Column1.result", "Result"}}),
+    #"Expanded Column1.Column1.release" = Table.ExpandRecordColumn(#"Renamed Columns1", "Column1.Column1.release", {"name"}, {"Column1.Column1.release.name"}),
+    #"Removed Columns" = Table.RemoveColumns(#"Expanded Column1.Column1.release",{"Column1.Column1.nominations"}),
+    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns",{{"Column1.Column1.release.name", "Release"}, {"Column1.Column1.product.name", "Product"}}),
+    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns2", each ([Product] <> "RNC_DEV" and [Product] <> "RNC_MAINT") and ([Release] <> "DEVELOPMENT")),
+    #"Renamed Columns3" = Table.RenameColumns(#"Filtered Rows",{{"Column1.Column1.date", "Date"}}),
+    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Date", type datetime}})
+in
+    #"Changed Type"
+
+
+*************************************************
+
+let
+
+    GetDates = {1..36},
+    转换为表 = Table.FromList(GetDates, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    已调用自定义函数 = Table.AddColumn(转换为表, "page_num", each getalldata([Column1])),
+    #"展开的“page_num”" = Table.ExpandTableColumn(已调用自定义函数, "page_num", {"pk", "rlabel", "date", "url", "result", "name.1", "name", "pk.1", "name.2", "date.1", "candidate"}, {"pk", "rlabel", "date", "url", "result", "name.1", "name", "pk.1", "name.2", "date.1", "candidate"}),
+    重命名的列 = Table.RenameColumns(#"展开的“page_num”",{{"name.1", "product"}, {"name", "release"}, {"pk.1", "nominations_id"}, {"name.2", "nominations_name"}, {"date.1", "nominations_date"}}),
+    筛选的行 = Table.SelectRows(重命名的列, each true),
+    更改的类型 = Table.TransformColumnTypes(筛选的行,{{"date", type datetime}, {"nominations_date", type datetime}})
+in
+    更改的类型
+
+
+
+(p as number) as table =>
+let
+    源 = Json.Document(Web.Contents("http://10.157.9.192/api/build/?page=" & (Number.ToText(p)))),
+    results = 源[results]
+
+    转换为表 = Table.FromList(results, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    #"展开的“Column1”" = Table.ExpandRecordColumn(转换为表, "Column1", {"pk", "rlabel", "date", "url", "result", "product", "release", "nominations", "candidate"}, {"pk", "rlabel", "date", "url", "result", "product", "release", "nominations", "candidate"}),
+    #"展开的“nominations”" = Table.ExpandListColumn(#"展开的“Column1”", "nominations"),
+    #"展开的“release”" = Table.ExpandRecordColumn(#"展开的“nominations”", "release", {"name"}, {"name"}),
+    #"展开的“product”" = Table.ExpandRecordColumn(#"展开的“release”", "product", {"name"}, {"name.1"}),
+    #"展开的“nominations”1" = Table.ExpandRecordColumn(#"展开的“product”", "nominations", {"pk", "name", "date"}, {"pk.1", "name.2", "date.1"})
+in
+    #"展开的“nominations”1"
+
+
+
+let
+
+    GetDates = {1..36},
+    转换为表 = Table.FromList(GetDates, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    已调用自定义函数 = Table.AddColumn(转换为表, "page_num", each getalldata([Column1])),
+    #"展开的“page_num”" = Table.ExpandTableColumn(已调用自定义函数, "page_num", {"pk", "rlabel", "date", "url", "result", "name.1", "name", "pk.1", "name.2", "date.1", "candidate"}, {"pk", "rlabel", "date", "url", "result", "name.1", "name", "pk.1", "name.2", "date.1", "candidate"}),
+    重命名的列 = Table.RenameColumns(#"展开的“page_num”",{{"name.1", "product"}, {"name", "release"}, {"pk.1", "nominations_id"}, {"name.2", "nominations_name"}, {"date.1", "nominations_date"}}),
+    筛选的行 = Table.SelectRows(重命名的列, each true),
+    更改的类型 = Table.TransformColumnTypes(筛选的行,{{"date", type datetime}, {"nominations_date", type datetime}})
+in
+    更改的类型
+
+
+
+
+let
+
+    GetDates = {1..36},
+    转换为表 = Table.FromList(GetDates, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    已调用自定义函数 = Table.AddColumn(转换为表, "page_num", each getalldata([Column1])),
+    #"展开的“page_num”" = Table.ExpandTableColumn(已调用自定义函数, "page_num", {"pk", "rlabel", "date", "url", "result", "name.1", "name", "pk.1", "name.2", "date.1", "candidate"}, {"pk", "rlabel", "date", "url", "result", "name.1", "name", "pk.1", "name.2", "date.1", "candidate"}),
+    重命名的列 = Table.RenameColumns(#"展开的“page_num”",{{"name.1", "product"}, {"name", "release"}, {"pk.1", "nominations_id"}, {"name.2", "nominations_name"}, {"date.1", "nominations_date"}}),
+    筛选的行 = Table.SelectRows(重命名的列, each true),
+    更改的类型 = Table.TransformColumnTypes(筛选的行,{{"date", type datetime}, {"nominations_date", type datetime}})
+in
+    更改的类型

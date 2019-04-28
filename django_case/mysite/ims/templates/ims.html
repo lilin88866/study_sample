@@ -1,0 +1,35 @@
+{% extends "base.html"%}
+{% block imstable %}
+	<table class="table table-striped" bgcolor="yellow">
+		{%for ims_obj in ims_table_obj %}
+			<tr>
+				<td>{{ims_obj.par_name}}</td>
+				<td>{{ims_obj.origin}}</td>
+				<td>{{ims_obj.current}}</td>
+			</tr>
+		{%endfor%}
+
+	</table>
+	<h1>table {{table_name}}</h1>
+	<table class="table table-striped" id={{table_name}}>
+		{%for ims_obj in ims_table_obj.values %}
+			<tr>
+				{% for key in ims_obj.keys %}
+					<td>{{key}}</td>
+				{%endfor%}
+			</tr>
+		{%endfor%}
+
+		{%for ims_obj in ims_table_obj.values %}
+
+			<tr>
+				{%for v in ims_obj.values %}
+					<td>{{v}}</td>
+				{%endfor%}
+			</tr>
+		{%endfor%}
+	</table>
+
+{% endblock %}
+
+

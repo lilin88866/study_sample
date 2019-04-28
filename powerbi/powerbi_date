@@ -1,0 +1,10 @@
+
+year_monthly = FORMAT(ASRNC[Date],"YYYY/MM")
+
+DATEDIFF(Builds[Date],Builds[nominations_date],MINUTE)
+
+####
+year_week = 
+    VAR year_weeks = WEEKNUM(ASRNC[Date],2)
+RETURN
+   ASRNC[year]&"/"&year_weeks

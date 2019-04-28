@@ -15,9 +15,12 @@ Including another URLconf
     2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
 
+
+# from rest_framework.routers import DefaultRouter
 from django.conf.urls import url
 from django.contrib import admin
 from . import view # import view also ok!
+from TestModel import views
 
 
 urlpatterns = [
@@ -28,4 +31,6 @@ urlpatterns = [
     url(r'^testdb$', view.class_testdb().testdb),
     url(r'^search$', view.class_search().search_get),
     url(r'^search_post$', view.class_search().search_post),
+    url(r'^product_get$', views.Class_product().product_get),
 ]
+

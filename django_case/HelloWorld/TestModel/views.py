@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-
+from django.http import JsonResponse
+# from rest_framework.views import APIView
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.shortcuts import render_to_response
@@ -51,4 +52,17 @@ class class_search():
 			ctx['rlt'] = request.POST['q']
 		return render(request, "home.html", ctx) #(给home.html传参数ctx)
 
-	
+class Class_product():
+	"""docstring for ClassName"""
+	def product_get(self, request):
+	        # 获取参数数据
+	        get = request.GET
+	        # 获取参数 a
+	        a = get.get('a')
+	        print(a)
+	        # 返回信息
+	        d = {
+	            'status': 1,
+	            'message': 'success',
+	            }
+	        return JsonResponse(d)

@@ -1,0 +1,20 @@
+study = FILTER(builds_asrnc,builds_asrnc[nomination_name] = ("scm","swbts","pci"))
+VAR build_Hours = FIXED(DATEDIFF(builds_asrnc[date],builds_asrnc[nomination_date],MINUTE)/60,3)
+
+
+VAR promote_times = SWITCH {
+	TRUE()
+	builds_asrnc[nomination_name] = "scm",build_Hours,
+	builds_asrnc[nomination_name] = "swbts",build_Hours,
+	builds_asrnc[nomination_name] = "pci",build_Hours
+	
+}
+
+
+
+
+study = ADDCOLUMNS(builds_asrnc,"build_id",builds_asrnc[build_id],"product",builds_asrnc[product],"release",builds_asrnc[release],"scm",builds_asrnc[nomination_name] = "scm","pci",builds_asrnc[nomination_name] = "pci","swbts",builds_asrnc[nomination_name] = "swbts","date",builds_asrnc[date],"promotion_data",builds_asrnc[nomination_date])
+
+
+
+study = ADDCOLUMNS(builds_asrnc,builds_asrnc[build_id],builds_asrnc[product],builds_asrnc[release],"scm",builds_asrnc[nomination_name] = "scm","pci",builds_asrnc[nomination_name] = "pci","swbts",builds_asrnc[nomination_name] = "swbts","date",builds_asrnc[date],"promotion_data",builds_asrnc[nomination_date])

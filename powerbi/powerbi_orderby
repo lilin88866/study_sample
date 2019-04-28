@@ -1,0 +1,63 @@
+powerbi_orderby
+
+year_monthy_total = 
+SUMMARIZE(ASRNC,ASRNC[year_monthly],"total_num",COUNT(ASRNC[result]),"success_num",COUNTROWS(FILTER(ASRNC,ASRNC[result]="success")),"unstable_num",COUNTROWS(FILTER(ASRNC,ASRNC[result]="unstable")))
+
+
+
+-- 显示每个产品销售数目
+EVALUATE
+SUMMARIZE (
+'Transaction',
+'Transaction'[ProductId],
+"Total qty", SUM ( 'Transaction'[Quantity] )
+)
+复制代码
+-- 显示每个产品销售数目
+SELECT ProductId, SUM(Quantity) AS 'Total Qty' 
+FROM tblTransaction 
+GROUP BY ProductId
+
+
+(p as number) as table=>
+let
+    源 = Json.Document(Web.Contents("http://10.157.9.192/api/build/?page=")),
+    转换为表 = Record.ToTable(源),
+    Value = 转换为表{3}[Value],
+    转换为表1 = Table.FromList(Value, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    #"展开的“Column1”" = Table.ExpandRecordColumn(转换为表1, "Column1", {"pk", "rlabel", "date", "url", "result", "product", "release", "nominations", "candidate"}, {"pk", "rlabel", "date", "url", "result", "product", "release", "nominations", "candidate"}),
+    #"展开的“product”" = Table.ExpandRecordColumn(#"展开的“Column1”", "product", {"name"}, {"name"}),
+    #"展开的“release”" = Table.ExpandRecordColumn(#"展开的“product”", "release", {"name"}, {"name.1"}),
+    #"展开的“nominations”" = Table.ExpandListColumn(#"展开的“release”", "nominations"),
+    #"展开的“nominations”1" = Table.ExpandRecordColumn(#"展开的“nominations”", "nominations", {"pk", "name", "date"}, {"pk.1", "name.2", "date.1"}),
+    重命名的列 = Table.RenameColumns(#"展开的“nominations”1",{{"pk.1", "nominations_id"}, {"name.2", "nominations_name"}, {"date.1", "nominations_date"}, {"date", "Date"}}),
+    更改的类型 = Table.TransformColumnTypes(重命名的列,{{"Date", type datetime}, {"nominations_date", type datetime}}),
+    重命名的列1 = Table.RenameColumns(更改的类型,{{"name", "product"}, {"name.1", "release"}}),
+    更改的类型1 = Table.TransformColumnTypes(重命名的列1,{{"Date", type datetime}})
+in
+    更改的类型1
+
+
+(p as number) as table=>
+let
+    源 = Json.Document(Web.Contents("http://10.157.9.192/api/build/?page=(Number.ToText(p))")),
+
+    results = 源[results],
+in
+    #重命名的列2
+
+
+
+
+
+ (page as number) as table =>
+let
+    Source = Json.Document(Web.Contents("http://hetranwall.eecloud.dynamic.nsn-net.net/api/builds/?", [Query=[page=Number.ToText(page)]])),
+    results = Source[results],
+    #"Converted to Table" = Table.FromList(results, Splitter.SplitByNothing(), null, null, ExtraValues.Error)
+in
+    #"Converted to Table"
+
+
+
+    

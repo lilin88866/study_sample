@@ -1,0 +1,123 @@
+# urls.py
+
+http://docs.30c.org/djangobook2/index.html
+
+#######################################################################
+from django.conf.urls.defaults import *
+from mysite import views
+
+urlpatterns = patterns('',
+    (r'^blog/$', views.page),
+    (r'^blog/page(?P<num>\d+)/$', views.page),
+)
+
+# views.py
+
+def page(request, num='1'):
+    # Output the appropriate page of blog entries, according to num.
+    # ...
+在这里，两个URL表达式都指向了同一个视图 views.page ，但是第一个表达式没有传递任何参数。 如果匹配到了第一个样式， page() 函数将会对参数 num 使用默认值 "1" ，如果第二个表达式匹配成功， page() 函数将使用正则表达式传递过来的num的值
+
+
+#######################################################################
+
+特殊情况下的视图
+有时你有一个模式来处理在你的URLconf中的一系列URL，但是有时候需要特别处理其中的某个URL。 在这种情况下，要使用将URLconf中把特殊情况放在首位的线性处理方式 。
+
+比方说，你可以考虑通过下面这个URLpattern所描述的方式来向Django的管理站点添加一个目标页面
+
+urlpatterns = patterns('',
+    # ...
+    ('^([^/]+)/([^/]+)/add/$', views.add_stage),
+    # ...
+)
+这将匹配像 /myblog/entries/add/ 和 /auth/groups/add/ 这样的URL 。然而，对于用户对象的添加页面（ /auth/user/add/ ）是个特殊情况，因为它不会显示所有的表单域，它显示两个密码域等等。 我们 可以 在视图中特别指出以解决这种情况：
+
+def add_stage(request, app_label, model_name):
+    if app_label == 'auth' and model_name == 'user':
+        # do special-case code
+    else:
+        # do normal code
+
+
+urlpatterns = patterns('',
+    # ...
+    ('^auth/user/add/$', views.user_add_stage),
+    ('^([^/]+)/([^/]+)/add/$', views.add_stage),
+    # ...
+)
+在这种情况下，象 /auth/user/add/ 的请求将会被 user_add_stage 视图处理。 尽管URL也匹配第二种模式，它会先匹配上面的模式。 （这是短路逻辑。）
+
+
+#######################################################################
+# views.py
+
+from django.http import Http404, HttpResponseRedirect
+from django.shortcuts import render_to_response
+
+def method_splitter(request, GET=None, POST=None):
+    if request.method == 'GET' and GET is not None:
+        return GET(request)
+    elif request.method == 'POST' and POST is not None:
+        return POST(request)
+    raise Http404
+
+def some_page_get(request):
+    assert request.method == 'GET'
+    do_something_for_get()
+    return render_to_response('page.html')
+
+def some_page_post(request):
+    assert request.method == 'POST'
+    do_something_for_post()
+    return HttpResponseRedirect('/someurl/')
+
+# urls.py
+
+from django.conf.urls.defaults import *
+from mysite import views
+
+urlpatterns = patterns('',
+    # ...
+    (r'^somepage/$', views.method_splitter, {'GET': views.some_page_get, 'POST': views.some_page_post}),
+    # ...
+)
+
+######################################################################
+urls.py
+
+from django.conf.urls.defaults import *
+from django.views.generic import list_detail
+from mysite.books.models import Publisher
+
+publisher_info = {
+    'queryset': Publisher.objects.all(),
+    'template_name': 'publisher_list_page.html',
+    'template_object_name': 'publisher',
+    **'extra_context': {'book_list': Book.objects.all()}** 添加额外context
+}
+
+urlpatterns = patterns('',
+    (r'^publishers/$', list_detail.object_list, publisher_info)
+)
+
+views.py
+from django.shortcuts import get_object_or_404
+from django.views.generic import list_detail
+from mysite.books.models import Book, Publisher
+
+def books_by_publisher(request, name):
+
+    # Look up the publisher (and raise a 404 if it can't be found).
+    publisher = get_object_or_404(Publisher, name__iexact=name)
+
+    # Use the object_list view for the heavy lifting.
+    return list_detail.object_list(
+        request,
+        queryset = Book.objects.filter(publisher=publisher),
+        template_name = 'books/books_by_publisher.html',
+        template_object_name = 'book',
+        extra_context = {'publisher': publisher}
+    )
+
+html

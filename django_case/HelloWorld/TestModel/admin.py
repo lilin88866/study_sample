@@ -24,4 +24,5 @@ class TestCasesAdmin(admin.ModelAdmin):#一定是表名Admin(admin.ModelAdmin)
     )
 
 admin.site.register(TestCases,TestCasesAdmin)
-admin.site.register([Test])
+admin.site.register(Test)
+admin.site.register(Product)

@@ -1,0 +1,125 @@
+template
+http://docs.30c.org/djangobook2/index.html
+#######################################################################
+变量：{{ person_name }}  ，用两个大括号括起来的文字。这意味着在此处插入指定变量的值。 如何指定变量的值呢？ 稍后就会说明。
+#######################################################################
+模板标签(template tag)  ： {% if ordered_warranty %}，被大括号和百分号包围的文本是 模板标签(template tag) 。标签(tag)定义比较明确，即： 仅通知模板系统完成某些工作的标签。
+
+	例如：，
+	for标签（ {% for item in item_list %} ）
+
+	for标签类似Python的for语句，可让你循环访问序列里的每一个项目。 
+
+	if 标签（{% if ordered_warranty %} ）
+	if 标签，正如你所料，是用来执行逻辑判断的。 在这里，tag标签检查ordered_warranty值是否为True。如果是，模板系统将显示{% if ordered_warranty %}和{% else %}之间的内容；否则将显示{% else %}和{% endif %}之间的内容。{% else %}是可选的。
+
+		{% if ordered_warranty %}
+		    <p>Your warranty information will be included in the packaging.</p>
+		{% else %}
+		    <p>You didn't order a warranty, so you're on your own when
+		    the products inevitably stop working.</p>
+		{% endif %}
+#######################################################################
+
+过滤器：管道符(|) ， filter过滤器的例子，它是一种最便捷的转换变量输出格式的方式。 如这个例子中的{{ship_date|date:”F j, Y” }}，我们将变量ship_date传递给date过滤器，同时指定参数”F j,Y”。date过滤器根据参数进行格式输出。具体可以参见Unix管道符。
+
+#######################################################################
+
+模板渲染
+一旦你创建一个 Template 对象，你可以用 context 来传递数据给它。 一个context是一系列变量和它们值的集合。
+
+context在Django里表现为 Context 类，在 django.template 模块里。 她的构造函数带有一个可选的参数： 一个字典映射变量和它们的值。 调用 Template 对象 的 render() 方法并传递context来填充模板：
+
+>>> from django.template import Context, Template
+>>> t = Template('My name is {{ name }}.')
+>>> c = Context({'name': 'Stephane'})
+>>> t.render(c)
+u'My name is Stephane.'
+
+#######################################################################
+>>> from django.template import Template, Context
+>>> raw_template = """<p>Dear {{ person_name }},</p>
+...
+... <p>Thanks for placing an order from {{ company }}. It's scheduled to
+... ship on {{ ship_date|date:"F j, Y" }}.</p>
+...
+... {% if ordered_warranty %}
+... <p>Your warranty information will be included in the packaging.</p>
+... {% else %}
+... <p>You didn't order a warranty, so you're on your own when
+... the products inevitably stop working.</p>
+... {% endif %}
+...
+... <p>Sincerely,<br />{{ company }}</p>"""
+>>> t = Template(raw_template)
+>>> import datetime
+>>> c = Context({'person_name': 'John Smith',
+...     'company': 'Outdoor Equipment',
+...     'ship_date': datetime.date(2009, 4, 2),
+...     'ordered_warranty': False})
+>>> t.render(c)
+u"<p>Dear John Smith,</p>\n\n<p>Thanks for placing an order from Outdoor
+Equipment. It's scheduled to\nship on April 2, 2009.</p>\n\n\n<p>You
+didn't order a warranty, so you're on your own when\nthe products
+inevitably stop working.</p>\n\n\n<p>Sincerely,<br />Outdoor Equipment
+</p>"
+#######################################################################
+
+>>> from django.template import Template, Context
+>>> class Person(object):
+...     def __init__(self, first_name, last_name):
+...         self.first_name, self.last_name = first_name, last_name
+>>> t = Template('Hello, {{ person.first_name }} {{ person.last_name }}.')
+>>> c = Context({'person': Person('John', 'Smith')})
+>>> t.render(c)
+u'Hello, John Smith.'
+
+
+#######################################################################
+
+标签
+if/else
+{% if %} 标签检查(evaluate)一个变量，如果这个变量为真（即，变量存在，非空，不是布尔值假），系统会显示在 {% if %} 和 {% endif %} 之间的任何内容，例如：
+
+{% if today_is_weekend %}
+    <p>Welcome to the weekend!</p>
+{% endif %}
+{% else %} 标签是可选的：
+
+{% if today_is_weekend %}
+    <p>Welcome to the weekend!</p>
+{% else %}
+    <p>Get back to work.</p>
+{% endif %}
+
+#######################################################################
+
+for
+{% for %} 允许我们在一个序列上迭代。 与Python的 for 语句的情形类似，循环语法是 for X in Y ，Y是要迭代的序列而X是在每一个特定的循环中使用的变量名称。 每一次循环中，模板系统会渲染在 {% for %} 和 {% endfor %} 之间的所有内容。
+
+
+给标签增加一个 reversed 使得该列表被反向迭代：
+
+{% for athlete in athlete_list reversed %}
+...
+{% endfor %}
+
+
+#######################################################################
+{% ifequal %} 标签比较两个值，当他们相等时，显示在 {% ifequal %} 和 {% endifequal %} 之中所有的值。
+#######################################################################
+下面的例子比较两个模板变量 user 和 currentuser :
+
+{% ifequal user currentuser %}
+    <h1>Welcome!</h1>
+{% endifequal %}
+
+
+#######################################################################
+带有参数的过滤器
+有些过滤器有参数。 过滤器的参数跟随冒号之后并且总是以双引号包含。 例如：
+
+{{ bio|truncatewords:"30" }}
+
+
+

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
-
+from rest_framework import serializers
 from django.db import models
 
 # Create your models here.
@@ -14,6 +14,18 @@ class Test(models.Model):
 
 class TestCases(models.Model):
 	"""docstring for TestCase"""
+
 	NAME=models.CharField(max_length=20)
 	URL=models.CharField(max_length=20)
+
+class Product(models.Model):
+	"""docstring for Product"""
+	
+	created = models.DateTimeField(auto_now_add=True)
+	name = models.CharField(max_length=100, default='')
+	describe = models.CharField(max_length=500, default='')
+	price = models.FloatField()
+	isDelete = models.BooleanField(default=False)
+
+
 

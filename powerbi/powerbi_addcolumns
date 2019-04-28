@@ -1,0 +1,1 @@
+ADDCOLUMNS(builds_asrnc,"nomination_names",builds_asrnc[nomination_name] in {"scm","pci","swbts"},"scm",builds_asrnc[nomination_name] = "scm","pci",builds_asrnc[nomination_name] = "pci","swbts",builds_asrnc[nomination_name] = "swbts","promotion_data",FIXED(DATEDIFF(builds_asrnc[date],builds_asrnc[nomination_date],MINUTE)/60,3))

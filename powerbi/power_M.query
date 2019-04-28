@@ -1,0 +1,127 @@
+let 
+	general_page_list = List.Generate(()=>
+		[page=1, catch_date=try Build_getRecords([page]) otherwise null],
+		each [catch_date] <> null,
+		each [page]+1
+        )
+   
+    
+in
+	general_page_list
+
+let 
+	general_page_list = List.Generate(()=>
+		[catch_date=try Build_getRecords(1) otherwise null,page=1],
+		each [catch_date] <> null,
+		each [page=[page]+1,catch_date= try Build_getRecords([page]) otherwise null],
+		each [page]
+        )
+   
+    
+in
+	general_page_list
+
+
+List.Generate(()=>10, each _>0, each _-1)
+
+
+let 
+	general_page_list = List.Generate( ()=>
+        [Result= try Build_getRecords(1) otherwise null, Page=1],
+      each [Result] <> null,
+      each [Result = try Build_getRecords([Page]+1) otherwise null, Page =[Page]+1],
+      each [Result])
+in 
+	general_page_list
+
+
+let 
+	general_page_list = List.Generate(()=>
+		[catch_date=try Build_getRecords(1) otherwise null,page=1],
+		each [catch_date] <> null,
+		each [catch_date= try Build_getRecords([page]+1) otherwise null,page=[page]+1],
+		each [page]
+        )
+   
+    
+in
+	general_page_list
+
+
+= Json.Document(Web.Contents("http://10.157.2.124/api/build/?page=" & "1"))
+
+
+
+
+
+tests
+
+let
+GetTestsPage = List.Generate(()=>
+[webContect = try getTests(1) otherwise null,page=1],
+each [webContect]<>null,
+each [webContect = try getTests([page]+1) otherwise null ,page=[page]+1],
+each [page]
+),
+    转换为表 = Table.FromList(GetTestsPage, Splitter.SplitByNothing(), null, null, ExtraValues.Error)
+   
+in
+   转换为表
+
+(p as number) as table =>
+let
+    源 = Json.Document(Web.Contents("http://10.157.9.192/api/tests/?page=" & (Number.ToText(p)))),
+    转换为表 = Record.ToTable(源)
+in
+    转换为表
+
+
+
+(p as number) as table =>
+let
+    源 = Json.Document(Web.Contents("http://10.157.9.192/api/tests/?page=" & (Number.ToText(p)))),
+    Record转换为表 = Record.ToTable(源),
+
+    Value = Record转换为表{3}[Value],
+    转换为表 = Table.FromList(Value, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    #"展开的“Column1”" = Table.ExpandRecordColumn(转换为表, "Column1", {"date", "name", "build", "result", "execution", "user_info", "more_info", "network_elements", "testline"}, {"date", "name", "build", "result", "execution", "user_info", "more_info", "network_elements", "testline"}),
+    更改的类型 = Table.TransformColumnTypes(#"展开的“Column1”",{{"date", type datetime}})
+in
+    更改的类型
+
+
+
+let 
+	general_page_list = List.Generate(()=>
+		[catch_date=try getBuildData(1) otherwise null,page=1],
+		each [catch_date] <> null,
+		each [catch_date= try getBuildData([page]+1) otherwise null,page=[page]+1],
+		each [page]
+        )
+in 
+general_page_list
+
+
+
+let 
+	general_page_list = List.Generate(()=>
+		[catch_date=try getBuildData(1) otherwise null,page=1],
+		each [catch_date] <> null,
+		each [catch_date= try getBuildData([page]+1) otherwise null,page=[page]+1],
+		each [page]
+        ),
+    转换为表 = Table.FromList(general_page_list, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    已调用自定义函数 = Table.AddColumn(转换为表, "getBuildData", each getBuildData([Column1])),
+    #"展开的“getBuildData”" = Table.ExpandTableColumn(已调用自定义函数, "getBuildData", {"Column1"}, {"Column1.1"}),
+    #"展开的“Column1.1”" = Table.ExpandRecordColumn(#"展开的“getBuildData”", "Column1.1", {"pk", "rlabel", "date", "url", "result", "product", "release", "nominations", "candidate"}, {"pk", "rlabel", "date", "url", "result", "product", "release", "nominations", "candidate"}),
+    筛选的行 = Table.SelectRows(#"展开的“Column1.1”", each true),
+    #"展开的“product”" = Table.ExpandRecordColumn(筛选的行, "product", {"name"}, {"name"}),
+    #"展开的“release”" = Table.ExpandRecordColumn(#"展开的“product”", "release", {"name"}, {"name.1"}),
+    #"展开的“nominations”" = Table.ExpandListColumn(#"展开的“release”", "nominations"),
+    #"展开的“nominations”1" = Table.ExpandRecordColumn(#"展开的“nominations”", "nominations", {"pk", "name", "date"}, {"pk.1", "name.2", "date.1"}),
+    删除的列 = Table.RemoveColumns(#"展开的“nominations”1",{"Column1"}),
+    重命名的列 = Table.RenameColumns(删除的列,{{"name", "product"}, {"pk", "build_id"}, {"pk.1", "nomination_id"}, {"name.1", "release"}, {"name.2", "nomination_name"}, {"date.1", "nomination_date"}}),
+    删除的列1 = Table.RemoveColumns(重命名的列,{"url", "candidate"}),
+    更改的类型 = Table.TransformColumnTypes(删除的列1,{{"date", type datetime}, {"nomination_date", type datetime}})
+in
+    更改的类型

@@ -1,0 +1,5 @@
+SUMMARIZE(builds,builds[weekly],builds[monthly],builds[yearly],"total_num",COUNT(builds[result]),"success_num",COUNTROWS(FILTER(builds,builds[result]="success")),"failed_num",COUNTROWS(FILTER(builds,builds[result]="failed")),"unstable_num",COUNTROWS(FILTER(builds,builds[result]="unstable")))
+
+
+
+SUMMARIZE(builds,builds,"total_num",COUNT(builds[result]),"success_num",COUNTROWS(FILTER(builds,builds[result]="success")),"failed_num",COUNTROWS(FILTER(builds,builds[result]="failed")),"unstable_num",COUNTROWS(FILTER(builds,builds[result]="unstable")))

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Persional Test</title>
+	<link rel="stylesheet" href="/static/ims/bootstrap/css/bootstrap.css">
+	<script type="text/javascript" src="/static/ims/bootstrap/js/jquery.js"></script>
+	<script type="text/javascript" src="/static/ims/bootstrap/js/bootstrap.js"></script>
+	<script type="text/javascript" src="/static/ims/bootstrap/js/bootstrap-table.js"></script>
+	<script type="text/javascript" src="/static/ims/js/ims.js"></script>
+</head>
+<body>
+
+	<div>
+		<nav class="navbar navbar-inverse" role="navigation">
+		    <div class="container-fluid">
+			    <div class="navbar-header">
+			        <a class="navbar-brand" href="ims">Persional Test</a>
+			    </div>
+			    <div>
+			        <ul class="nav navbar-nav">
+			            <li><a href='ims'>Ims</a></li>
+			            <li><a href='choice'>Choice</a></li>
+			            <li><a href='question'>Question</a></li>
+			            <li><a href ="choice" onclick ="table_modle('{{table_name}}_1',{{boot_data}})">Ims_bootstrap</a></li>
+			        </ul>
+			    </div>
+		    </div>
+		</nav>
+	</div>
+
+
+	<div>
+		<ul class="breadcrumb">
+		    <li><a href="">Home</a></li>
+		    <li class="active"><a href="ims">{{table_name}}</a></li>
+		</ul>
+	</div>
+
+
+	<div>
+		{% block imstable %}{% endblock %}
+	</div>
+	<div>
+		<h1>nihao start</h1>
+		<table id='{{table_name}}_1' >
+			<tr><td>sss</td>></tr>>
+			
+		</table>
+	<!-- 	<table id='{{table_name}}_1' onclick ="table_modle('{{table_name}}_1',{{boot_data}})" bgcolor="red" >
+			<tr><td>sss</td>></tr>>
+			
+		</table> -->
+		<h1>nihao end</h1>>
+	</div>
+</body>
+</html>

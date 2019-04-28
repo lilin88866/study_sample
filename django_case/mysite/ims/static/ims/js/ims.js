@@ -1,0 +1,36 @@
+// window.onload=function(){
+//   table_modle("ims");
+
+// }
+// datas=[{'id': 1, 'par_name': 'aa', 'origin': 'aa', 'current': 'aa1'}, {'id': 2, 'par_n
+// ame': 'bb', 'origin': 'bb', 'current': 'bb1'}, {'id': 3, 'par_name': 'cc', 'orig
+// in': 'cc', 'current': 'cc1'}, {'id': 4, 'par_name': 'dd', 'origin': 'dd', 'curre
+// nt': 'dd1'}]
+function table_modle(table_id,datas) {
+
+	$("#"+table_id).bootstrapTable({
+      striped: true,
+      method: 'get',
+      pagination: true,
+      dataType:"json",
+      idField:"id",
+      pageSize: 2,
+      pageList:[1,2,3,4,5,10,20,30],
+      smartDisplay:false,
+      pageNumber:1,
+      search: true,
+      clickToSelect: true,
+      maintainSelected:true,
+      showRefresh: false,
+
+      data:datas,
+		columns: [{checkbox:true,visible:true},
+		{field:"id",title: 'id',},
+		{field:"par_name",title: 'par_name',},
+		{field:"origin",title: 'origin',},
+		{field:"current",title: 'current',},
+
+		],
+    });  
+	
+}

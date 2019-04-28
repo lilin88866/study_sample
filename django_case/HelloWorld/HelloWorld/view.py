@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-
+from django.http import JsonResponse
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.shortcuts import render_to_response
@@ -50,4 +50,5 @@ class class_search():
 			ctx['rlt'] = request.POST['q']
 		return render(request, "home.html", ctx) #(给home.html传参数ctx)
 
-	
+
+		

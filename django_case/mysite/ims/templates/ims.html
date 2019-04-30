@@ -30,6 +30,15 @@
 		{%endfor%}
 	</table>
 
+
+    <form action="/test_post" method="post">
+        {% csrf_token %}
+        <input type="text" name="q">
+        <input type="text" name="qw">
+        <input type="text" name="qwa">
+        <input type="submit" value="Submit">
+    </form>
+
 {% endblock %}
 
 

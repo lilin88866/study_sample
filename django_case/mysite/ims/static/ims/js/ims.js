@@ -26,11 +26,25 @@ function table_modle(table_id,datas) {
       data:datas,
 		columns: [{checkbox:true,visible:true},
 		{field:"id",title: 'id',},
-		{field:"par_name",title: 'par_name',},
+		{field:"par_name",title: 'par_name1',},
 		{field:"origin",title: 'origin',},
 		{field:"current",title: 'current',},
 
 		],
     });  
-	
 }
+
+
+function test_post_js(){
+alert(1)
+	data= {'id': 6, 'par_name': 'aa', 'origin': 'aa', 'current': 'aa1'}
+	$.ajax({
+	  type: 'POST',
+	  url: 'test_post',
+	  data: data,
+	  dataType: 'json',
+	  success: success,
+	  
+	});
+}
+

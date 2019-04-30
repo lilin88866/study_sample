@@ -31,4 +31,7 @@ urlpatterns = [
     url(r'^search_form?search(.*)?$',polls.views.search_form),
     url(r'^contact',polls.views.contact),
     url(r'^display_table/(.*)$',ims.views.display_table),
+    url(r'^test_post$',ims.views.test_post),
+    url(r'^upload$',ims.views.upload),
+    url(r'^upload_by_modle$',ims.views.upload_by_modle),
 ]

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>upload</title>
+</head>
+<body>
+<form action="/upload" method="POST" enctype="multipart/form-data">
+	{% csrf_token %}
+	<input type="file" name="uploadfile">
+	<input type="submit" value="submit">
+</form>
+
+<br>
+
+<form action="/upload_by_modle" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="text" name="user"/>
+    <div style="position: relative">
+        <a>NB上传</a><br><br>
+        <input type="file" name="img" style="opacity: 0;position:absolute;top:0;left: 0;" />
+    </div>
+    <input type="submit" value="提交" />
+</form>
+<img src="/static/ims/img/{{img}}">
+<br>lilin<br>
+<img src="static/uploadfold/git-cn.jpg">>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript" src="/static/ims/bootstrap/js/jquery.js"></script>
+	<script type="text/javascript" src="/static/ims/js/ims.js"></script>
+
+	<title>change_db_table_by_edit</title>
+</head>
+<body>
+	<table class="table table-striped" bgcolor="yellow" >
+		<tr>
+			{% for Choice in boot_data %}
+
+			{%for v in Choice.values %}
+				<td><input type="text" name="{{v}}" value="{{v}}" onclick="td_deleted(this,this.value)">
+				</td>
+			{%endfor%}
+		 <td>
+			<a href="{% url 'edit' Choice.id %}">edit{{Choice.id}}|</a>
+			<a href="" onclick="td_deleted(this,{{Choice.id}})">delete{{Choice.id}}|</a>
+         </td>
+
+		</tr>
+		{% endfor %}
+
+	</table>
+
+
+
+</body>
+</html>

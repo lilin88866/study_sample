@@ -1,0 +1,5 @@
+从数据库传到html
+	web通过url.py 解析路由获取view的函数，view 的函数调用数据库的table获得object，render_to_response context 传给html ，html获取view的传过来的参数， html解析传过来的参数并显示到html
+
+html -> 数据库
+	html事件调用js -> js调用ajax 通过url，data post 到url.py, url.py 调用 view的函数，view函数modle操作数据库

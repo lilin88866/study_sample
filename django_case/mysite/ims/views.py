@@ -79,3 +79,39 @@ def upload_by_modle(request):
             f.write(line)
         f.close()
         return render_to_response('upload.html',{"img":img.name})
+
+
+def display(request):
+	obj_info = Choice.objects.all()
+	print (obj_info)
+	boot_data=[]
+	boot_data = [item for item in obj_info.values()]
+	print (boot_data)
+	if request.method == 'GET':
+		return render_to_response("edit.html",{ "boot_data":boot_data,"obj_info":obj_info})
+	else:
+		try:
+			return HttpResponse("1")
+		except:
+			print ("fail")
+def edit(request,choice_id):
+	print ("------------------",choice_id)
+	Choice.objects.filter(id=choice_id).update(choice_text="testesttetset")
+	obj_info = Choice.objects.all()
+	# print (obj_info)
+	boot_data=[]
+	boot_data = [item for item in obj_info.values()]
+	# print (boot_data)
+	if request.method == 'GET':
+		return render_to_response("edit.html",{ "boot_data":boot_data,"obj_info":obj_info})
+
+
+def deleted(request,choice_id):
+	print ("------------------",choice_id)
+	Choice.objects.filter(id=choice_id).update(choice_text="testesttetset")
+	obj_info = Choice.objects.all()
+	boot_data=[]
+	boot_data = [item for item in obj_info.values()]
+
+	return render_to_response("edit.html",{ "boot_data":boot_data,"obj_info":obj_info})
+

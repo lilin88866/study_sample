@@ -48,3 +48,15 @@ alert(1)
 	});
 }
 
+function td_deleted(url,Choice_id){
+	// url = window.location.href
+	// alert(url)
+	alert(Choice_id)
+	$.ajax({
+        url: url+"/deleted/"+Choice_id+"/",
+        type: "POST",
+        success: function(e){
+        	alert("success")
+        },
+    });
+}

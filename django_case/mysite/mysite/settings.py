@@ -138,3 +138,9 @@ APPEND_SLASH=False
 STATICFILES_DIRS = (
     os.path.join(BASE_DIR, 'static/'),
 )
+
+# mail
+EMAIL_HOST = 'mail.emea.nsn-intra.net'
+EMAIL_PORT = 25
+EMAIL_HOST_USER = 'lin.2.li@nokia-sbell.com'
+EMAIL_USE_TLS = False

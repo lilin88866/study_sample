@@ -3,3 +3,4 @@
 
 html -> 数据库
 	html事件调用js -> js调用ajax 通过url，data post 到url.py, url.py 调用 view的函数，view函数modle操作数据库
+	html 也可以通过html的action="{% url 'deleted' 1%}"这种方式直接调用view的函数

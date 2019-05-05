@@ -12,8 +12,8 @@
 			{% for Choice in boot_data %}
 
 			{%for v in Choice.values %}
-				<td><input type="text" name="{{v}}" value="{{v}}" onclick="td_deleted(this,this.value)">
-				</td>
+				<td><input type="text" name="{{v}}" value="{{v}}" onclick="td_deleted(this,this.value)"></td>
+				<!-- <td><input type="text" name="{{v}}" value="{{v}}" action="{% url 'deleted' 1%}"></td> -->
 			{%endfor%}
 		 <td>
 			<a href="{% url 'edit' Choice.id %}">edit{{Choice.id}}|</a>

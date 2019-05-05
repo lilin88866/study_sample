@@ -40,6 +40,7 @@ urlpatterns = [
     url(r'^display/edit/(\d+)/$',ims.views.edit,name="edit"),
     url(r'^display/deleted/(\d+)/$',ims.views.deleted,name="deleted"),
     url(r'^display$',ims.views.display,name="display"),
+    url(r'^setEmail$',ims.views.setEmail,name="setEmail"),
 
 
 ]

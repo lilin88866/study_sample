@@ -185,3 +185,6 @@ def contact(request):
         )
     return render_to_response('polls/contact_form.html', {'form': form})
 
+def display_tags(request):
+    
+    return render_to_response("polls/template_tags.html")

@@ -41,6 +41,6 @@ urlpatterns = [
     url(r'^display/deleted/(\d+)/$',ims.views.deleted,name="deleted"),
     url(r'^display$',ims.views.display,name="display"),
     url(r'^setEmail$',ims.views.setEmail,name="setEmail"),
-
+    url(r'display_tags',polls.views.display_tags)
 
 ]

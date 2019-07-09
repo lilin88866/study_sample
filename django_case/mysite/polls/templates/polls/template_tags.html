@@ -1,0 +1,6 @@
+{% extends "polls/base.html" %}
+用python的脚本处理页面的数据性信息
+{% load pollstag %}
+{% block temptag %}
+{% polls_display "first tag display !" %}
+{% endblock %}

@@ -1,0 +1,1 @@
+tar -zcvf jenkins.tar.gz --exclude=userContent --exclude=*.log --exclude=*.log --exclude=jobs/*/builds --exclude=jobs/*/workspace .jenkins

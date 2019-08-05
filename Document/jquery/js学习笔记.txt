@@ -1,0 +1,3 @@
+用arguments[n]可以访问函数的第n个参数
+
+日期 a=new Date（）

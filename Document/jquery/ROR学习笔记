@@ -1,0 +1,111 @@
+#rails generate model line_item生成model
+
+<<追加操作符
+
+<p><%= link_to "login", "blog_login_path"%></p>  等同于<p><%= link_to "login", :action => "login" %></p>
+<%= @files = Dir.glob('*')%>  获取当前路径下的所有文件及文件夹
+
+rake db:migrate
+
+validates_presence_of:title 标准的rails验证器，用于验证字段title的存在，并且值不为空。
+
+ActiveModel::MassAssignmentSecurity::Error: Can't mass-assign protected attributes: price
+这种错误解决方法就是在models里边添加price这个参数到attr_accessible 里边去
+
+# find
+Product.find(:all, :conditions=>"price='90'")
+#
+Product.find_by_字段()
+Product.find(1).title查找title的value
+#
+price = params[:price]
+Product.find(:all, :conditions=>["price=price",{:price=>price}
+Product.find(:all).count查找有几个数据
+Product.find(:all).size查找有几个数据
+Product.find(:all).length查找有几个数据
+#
+
+week_ids = Week.find(:all, 
+					:select => "id", 
+					:conditions =>"fb_id=#{Fb.find(:all, :conditions => "name =#{fb}
+week_ids.count
+week_ids = Week.find_by_sql("select id from weeks where fb_id = #{Fb.find(:all, :conditions => "name =#{fb}
+week_id_array = ""
+week_ids.each do |week_id|
+
+  week_id_array = week_id_array+ "'"+week_id.id.to_s+"'"+","
+  
+end
+puts week_id_array
+
+
+Product.find(:all, 
+             :conditions=>["price=price",params[:表名]], 类似于sql的where
+			 :order => "price"， 以price的顺序显示 order_by
+			 :limit => "19"， 最多取几个数据 
+			 :offset => "9" 从第几条数据开始取结果
+			 :like => "%%"
+			 )
+
+# :select
+Product.find(:all, :select=>"price，title") 选择数据库中某几个字段显示
+Product.find(:all, :conditions=>"price='90'",:select => "title, sum(price)/5 as price", :joins => "as p inner join stores as s on p.id = s.product_id") 
+
+#joins？没看懂
+Product.find(:all, :conditions=>"price='90'",:select => "title", :joins => "as p inner join stores as s on p.id = s.product_id")  将两个表连在一起查看符合条件的数据 前一个表必须用inner来表示
+
+#update_attributes
+
+#表名.connection.select_all("sql语句")
+pp Product.connection.select_all("select * from products")  返回hash表
+取出hash表的数据如下
+a=Product.connection.select_all("select * from products")[0]["title"]
+a.each do |i| pp "==============",i["title"],"=============" end   可以吧所有的title输出
+
+#通过find_by_sql("sql语句")
+pp a=Product.find_by_sql("select * from products")
+pp a=Product.find_by_sql("select * from products")[0].title 输出第一个数据的title值
+
+
+
+#两个表关联    （第三版p276）
+product表的主键是line_item的外键
+class Product < ActiveRecord::Base  这张表包含id
+  has_many :line_item
+
+end
+line_item
+class LineItem < ActiveRecord::Base  这个表包含product_id
+  belongs_to :product
+end
+
+可以用这种方式输出product的title的值：
+pp LineItem.find(1).product.title
+pp LineItem.find(:all).product[0]["product_id"]输出line_item的表的值
+LintItem.product = product.new(:title, :....)更新product表的数据
+
+LineItem.find(:all).product.each do |t,q| pp t,q end
+#
+
+
+#has_and_belongs_to_many没看，以后看？
+
+#19.4--19.8没看
+
+#20.1
+
+辅助校验 p305
+validates_XXXXX_of :name
+                   : on => 指定校验时机
+                   :with => "指定一直正则匹配的信息"
+                   :message => "指定错误信息""
+
+#validates_associated :name
+                   : on => 指定校验时机
+                   :with => "指定一直正则匹配的信息"
+                   :message => "指定错误信息"
+
+#avlidates_confirmation_of :name 第一个字符必须是要确认的字符，见p306
+
+#21没看
+

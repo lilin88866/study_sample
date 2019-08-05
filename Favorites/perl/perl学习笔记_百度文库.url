@@ -1,0 +1,9 @@
+[DEFAULT]
+BASEURL=http://wenku.baidu.com/view/cc268edaa58da0116c17490c.html
+[InternetShortcut]
+URL=http://wenku.baidu.com/view/cc268edaa58da0116c17490c.html
+IDList=
+IconFile=http://wenku.baidu.com/favicon.ico
+IconIndex=1
+[{000214A0-0000-0000-C000-000000000046}]
+Prop3=19,2

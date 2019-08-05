@@ -1,0 +1,9 @@
+[DEFAULT]
+BASEURL=http://cdimage.debian.org/debian-cd/6.0.7/amd64/iso-cd/
+[{000214A0-0000-0000-C000-000000000046}]
+Prop3=19,2
+[InternetShortcut]
+URL=http://cdimage.debian.org/debian-cd/6.0.7/amd64/iso-cd/
+IDList=
+IconFile=http://cdimage.debian.org/favicon.ico
+IconIndex=1

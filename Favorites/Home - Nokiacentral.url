@@ -1,0 +1,15 @@
+[DEFAULT]
+BASEURL=https://nokia.sharepoint.com/sites/nokiacentral/default.aspx
+[DOC#1907]
+BASEURL=https://nokiaprodwizweb.azurewebsites.net//Base/WizdomCorsProxy.aspx?SPHostUrl=https%3A%2F%2Fnokia%2Esharepoint%2Ecom%2Fsites%2Fnokiacentral&SPLanguage=en%2DUS&SPClientTag=0&SPProductNumber=16%2E0%2E7213%2E1209&userLoginName=lin.2.li@nokia-sbell.com
+ORIGURL=https://nokia.sharepoint.com/sites/nokiacentral/_layouts/15/appredirect.aspx?client_id=038b848e-84d2-4e39-82f0-3a101a8512fc&redirect_uri=https://nokiaprodwizweb.azurewebsites.net//Base/WizdomCorsProxy.aspx?{StandardTokens}%26userLoginName=lin.2.li%40nokia-sbell.com
+[{000214A0-0000-0000-C000-000000000046}]
+Prop3=19,11
+Prop17=31,https://nokia.sharepoint.com/_layouts/15/images/SharePointMetroAppTile.png
+Prop16=19,3
+Prop18=31,#0072C6
+[InternetShortcut]
+URL=https://nokia.sharepoint.com/sites/nokiacentral/default.aspx
+IDList=
+IconFile=https://nokia.sharepoint.com/_layouts/15/images/favicon.ico?rev=44
+IconIndex=1

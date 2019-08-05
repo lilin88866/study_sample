@@ -6,7 +6,7 @@ find . -regex ".*\(\.txt\|\.pdf\)$"  基于正则表达式匹配文件路径
 
 
 find . -type f -name "*.txt" -delete   删除当前目录下所有.txt文件
-
+find . -type f | awk -F '.' '{print substr($2)}'
 
 让我们来看看该命令的参数：
 pathname find命令所查找的目录路径。例如用.来表示当前目录，用/来表示系统根目录。

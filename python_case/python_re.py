@@ -180,3 +180,36 @@ if(foundAllPicGroupsUnnamed):
     for eachPicGroupsUnnamed in foundAllPicGroupsUnnamed:
         print "type(eachPicGroupsUnnamed)=",type(eachPicGroupsUnnamed); #type(eachPicGroupsUnnamed)= <type 'tuple'>
         print "eachPicGroupsUnnamed=",eachPicGroupsUnnamed; #eachPicGroupsUnnamed= ('1821', 'img', 'pp', 'u121516081_136ae35f9d5g213')
+
+
+
+
+######################################################################################
+# 取反匹配
+import os, re
+for root,dirs,files in os.walk(os.getcwd()+"/test/lte/dl/sct"):
+    for file in files:
+        filedir = os.path.join(root,file)
+        # print(filedir)
+        # if re.search(r'.*test/lte/dl/sct.*',filedir):
+        if re.search(r".*test/lte/dl/sct/(?!testcases_fdd|testcases_tdd|testcases_lightTrx_tdd|testcases_lightTrx_fdd/).*$",filedir):
+            print (filedir)
+aa="""
+/var/work/l11li/l1sw/test/lte/dl/sct/testcases_tdd/DA_PHI_004/script.rtm
+/var/work/l11li/l1sw/test/lte/dl/sct/testcases_fdd/DA_PHI_004/REFERENCE/4GMAX_version.txt
+/var/work/l11li/l1sw/test/lte/dl/sct/testcases_fdd/DA_PHI_004/REFERENCE/referencefiles.tgz
+/var/work/l11li/l1sw/test/lte/dl/sct/testcases_xdd/CM_PBC_001/tc_all.lst
+/var/work/l11li/l1sw/test/lte/dl/sct/testcases_xdd/CM_PBC_001/script.rtm
+/var/work/l11li/l1sw/test/lte/dl/sct/CMakeLists.txt
+/var/work/l11li/l1sw/test/lte/dl/sct/commonSubScripts/closeChannels.rtm
+/var/work/l11li/l1sw/test/lte/dl/sct/commonSubScripts/phyDlCapturingMemReq.rtm
+/var/work/l11li/l1sw/test/lte/dl/sct/commonSubScripts/checkParametersPdsch.rtm
+/var/work/l11li/l1sw/test/lte/dl/sct/commonSubScripts/captureITFDataMultiCell.rtm
+"""
+for i in aa.split("\n"):
+    # if re.search(r".*test/lte/dl/sct/(?!testcases_(fdd|tdd)).*$",i):
+    if re.search(r'.*test/lte/dl/sct/(?!testcases_(fdd|tdd))(.+/)*.+$',i):
+    # if re.search(r'^((?!testcases_fdd|testcases_tdd).)*$',i):
+        
+        print("=============="+i)
+######################################################################################

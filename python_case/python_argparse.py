@@ -21,3 +21,6 @@ parser = get_parser()
 
 if __name__ == '__main__':
     # python -u run_tests.py --baseline CBTS00_FSM4_9999_000723_000000 --testset "[{u'test_instance_id': u'63017'}]" --config 3149_CBTS/env_config_1.yaml --reporter {coop:false,wft:false,qc:false}
+    parser = get_parser()
+    args = parser.parse_args()
+    print args 

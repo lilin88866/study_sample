@@ -74,3 +74,6 @@ awk ' { user = (lastuser == $2) ? " " : $2;
         lastuser = $2;
         printf("%-15s\t%2d\t%s\n",user,$1,$3)
 }'
+
+
+| awk '/commit/{f=1} /diff/{f=0;print} f'取出两行之间的内容

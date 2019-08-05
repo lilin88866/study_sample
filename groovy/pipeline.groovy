@@ -61,3 +61,86 @@ node {
    
     
 }
+
+
+
+#!/usr/bin/env groovy
+
+import groovy.json.JsonSlurper
+
+def GERRIT_REFSPEC=""
+def GERRIT_BRANCH=""
+def GERRIT_PORT="29418"
+def GERRIT_CHANGE_NUMBER=""
+def GERRIT_PATCHSET_NUMBER=""
+def runWs="./checkout/ci/jobs"
+
+pipeline {
+    agent { label 'linux-middleweight || linux-heavyweight' }
+    options {
+        skipDefaultCheckout()
+        timeout(activity: true, time: 60, unit: 'MINUTES')
+        timestamps()
+        buildDiscarder logRotator(artifactDaysToKeepStr: '1', artifactNumToKeepStr: '',
+                daysToKeepStr: '2', numToKeepStr: '')
+    }
+
+    stages {
+
+        stage('CompileUpstreamJobs') {
+
+            steps {
+                script {
+
+
+                    def tasks = [:]
+                    def lableType = 'linux-heavyweight'
+                    def allUpStreamJobs = ["job1-1", "job1-2", "job1-3", "job1-4", "job1-5"]
+
+                    print allUpStreamJobs
+                    if(allUpStreamJobs.size()> 0) {
+                        allUpStreamJobs.each {
+                            tasks[it]= {
+                                stage(it+"-test"){
+                                    node ('linux-heavyweight'){
+                                        stage(it){
+
+                                            //agent { label 'linux-heavyweight' }
+                                            //step {
+                                                print "======================"+it+"=============="
+                                            //}
+                                            
+                                        }
+                                        post {
+                                                always {
+                                                    ptint "nihao"
+                                                }
+                                                cleanup {
+                                                    cleanWs(notFailBuild: true)
+                                                }
+                                            }
+
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        print "[INFO] no upstream job need to run !"
+                    }
+                    parallel tasks
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            echo("clean ws on agent: $NODE_NAME")
+            cleanWs(notFailBuild: true)
+            print ('Job Validation Completed! ')
+        }
+    }
+}
+
+
+

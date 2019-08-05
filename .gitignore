@@ -21,5 +21,7 @@ deploy_key_rsa
 temp/*.log
 /.idea
 /scripts_reference
+
 /big_file
-Document/Docker/姣忓ぉ5鍒嗛挓鐜╄浆openstack.pdf
+Document/Docker/每天5分钟玩转openstack.pdf
+

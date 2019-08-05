@@ -1,0 +1,12 @@
+1 kubectl create namespace kube-ops
+
+  480  docker-compose run web django-admin.py startproject django_example .
+
+ 启动etcd docker run --net=host -d gcr.io/google_containers/etcd:2.0.9 /usr/local/bin/etcd --addr=127.0.0.1:4001 --bind-addr=0.0.0.0:4001 --data-dir=/var/etcd/data
+git config --global user.name l11li
+git config --global user.email lin.2.li@nokia-sbell.com
+scp -p -P 29418 l11li@gerrit-hzsl2.int.net.nokia.com:hooks/commit-msg l1sw/.git/hooks/
+
+matlab -nodesktop -r "cd /ephemeral/JenkinsSlave/phyrxciman/l1sw/ext/git/5gmax-4g/setup; SetSimulationPath;WinMexifyFourGMax_f; addpath('/ephemeral/JenkinsSlave/phyrxciman/l1sw/test/lte/ul/Matlab/MatlabInterface','/ephemeral/JenkinsSlave/phyrxciman/l1sw/ext/git/5gmax-4g','/ephemeral/JenkinsSlave/phyrxciman/l1sw/test/sct/lte/Matlab');SetSlowModePath('Marvell');MatlabValidation_f('TRX_FD_2RX_PUSCH_PRACH_PUCCHF1F2_SRS_10Mhz')"
+
+ssh -p 29418 l11li@gerrit-hzsl2.int.net.nokia.com gerrit review --project /MN/L1/l1sw -m "'"'"'${verified_message}'"'"'" --verified +1 "'"${GERRIT_CHANGE_NUMBER},${GERRIT_PATCHSET_NUMBER}"'"

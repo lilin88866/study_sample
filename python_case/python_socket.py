@@ -9,15 +9,16 @@ PORT=4300
 # PORT = 139
 host_ip=socket.gethostbyname(HOST)
 message = "GET / HTTP/1.1\r\n\r\n"
-print host_ip
+# message = "GET / https://www.hao123.com/"
+print (host_ip)
 try:
 	s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 	# s.bind((HOST, PORT))
 	s.connect((HOST, PORT))
-	send=s.send(message)
-	print send
+	send=s.send(message.encode())
+	print (send)
 	data,addr=s.recvfrom(1024)
 	print ('Received:',data,'from',addr)
-except Exception, e:
+except Exception as e:
 	raise e
 s.close()

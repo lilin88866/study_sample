@@ -1,0 +1,12 @@
+[DEFAULT]
+BASEURL=http://www.jb51.net/
+[DOC_cproIframe1]
+BASEURL=http://cpro.baidu.com/cpro/ui/uijs.php?c01=0&ev=67108864&dt=1311918950&rt=0&did=1&csl=zh-cn&cce=true&cmi=0&cpl=0&cja=true&chi=0&ccd=32&csp=1311,737&lmt=1311919129&jn=3&jk=afd9ebb39259eb40&refer=&word=http%3A%2F%2Fwww.jb51.net%2F&if=16&cn=1&fv=10&cpa=1&rss7=&aurl=&cad=1&ch=0&at=7&ts=1&rsi5=4&rss6=%23e10900&rss5=&rss4=%23444444&rss3=%23444444&rss2=%23336699&rss1=%23FFFFFF&rss0=%2396bdde&rad=&rsi0=960&rsi1=90&n=jb51_cpr&tn=text_default_960_90&tu=u336546
+ORIGURL=http://cpro.baidu.com/cpro/ui/uijs.php?c01=0&ev=67108864&dt=1311918950&rt=0&did=1&csl=zh-cn&cce=true&cmi=0&cpl=0&cja=true&chi=0&ccd=32&csp=1311,737&lmt=1311919129&jn=3&jk=afd9ebb39259eb40&refer=&word=http%3A%2F%2Fwww.jb51.net%2F&if=16&cn=1&fv=10&cpa=1&rss7=&aurl=&cad=1&ch=0&at=7&ts=1&rsi5=4&rss6=%23e10900&rss5=&rss4=%23444444&rss3=%23444444&rss2=%23336699&rss1=%23FFFFFF&rss0=%2396bdde&rad=&rsi0=960&rsi1=90&n=jb51_cpr&tn=text_default_960_90&tu=u336546
+[InternetShortcut]
+URL=http://www.jb51.net/
+IDList=
+IconFile=http://www.jb51.net/favicon.ico
+IconIndex=1
+[{000214A0-0000-0000-C000-000000000046}]
+Prop3=19,2

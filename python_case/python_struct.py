@@ -18,3 +18,10 @@ print str(tuple([1, u'TMSTD06_Mixed_UDconf2_4PIPE', 'pucchAckDtxTestResults.avgP
 print int(7839.53809524)
 print int("45365")
 
+a="\x90\x01\x00\x00"
+s=repr(a).split("\\x")
+print s
+
+
+print repr(struct.pack("<I",int(a.encode("hex"),16)))
+

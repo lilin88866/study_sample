@@ -21,3 +21,4 @@ deploy_key_rsa
 temp/*.log
 /.idea
 /scripts_reference
+/big_file
